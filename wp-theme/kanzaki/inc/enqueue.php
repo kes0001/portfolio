@@ -39,10 +39,12 @@ add_action(
 );
 
 /**
- * プラグインが head に足す、描画を止める読み込みを外す（PageSpeed 対応）。
+ * プラグインとコアが足す、要らない読み込みを外す（PageSpeed 対応）。
  *
- * - jQuery：CF7 Honeypot（3.9〜）が依存に持つため head に同期で入り、最初の描画を待たせる。
- *   使うのはフッターの honeypot-refill.js だけなので、jQuery 本体もフッターへ送る。
+ * - jQuery：CF7 Honeypot（3.9〜）の honeypot-refill.js が依存に挙げるが、実際に jQuery を使うのは
+ *   Popup Maker 連携の部分だけで、そこも typeof jQuery で守られている。このサイトに Popup Maker は
+ *   無いので、依存から外して jQuery を読み込ませない（約 87KB・転送 32KB）。
+ *   ほかのプラグインが jQuery を要求した場合に備え、読み込まれるときはフッターへ送る。
  * - honeypot-frontend.css：中身が 0 バイトなのに <link> だけ出て、往復1回ぶん描画を待たせる。
  *   ハニーポット欄を隠す指定は自作の _form.scss にあるため、読み込みごと止める。
  *
@@ -51,13 +53,33 @@ add_action(
 add_action(
 	'wp_enqueue_scripts',
 	function () {
+		$scripts = wp_scripts();
+
+		$refill = $scripts->query( 'cf7apps-honeypot-refill', 'registered' );
+		if ( $refill ) {
+			$refill->deps = array_values( array_diff( $refill->deps, array( 'jquery', 'jquery-core', 'jquery-migrate' ) ) );
+		}
+
 		foreach ( array( 'jquery', 'jquery-core', 'jquery-migrate' ) as $handle ) {
-			wp_scripts()->add_data( $handle, 'group', 1 );
+			$scripts->add_data( $handle, 'group', 1 );
 		}
 
 		wp_dequeue_style( 'cf7apps-honeypot-frontend' );
 	},
 	100
+);
+
+/**
+ * 絵文字の判定スクリプトと専用CSSを止める。
+ * このサイトは絵文字を画像に置き換える必要がなく、端末の絵文字でそのまま出れば足りる。
+ */
+add_action(
+	'init',
+	function () {
+		remove_action( 'wp_head', 'print_emoji_detection_script', 7 );
+		remove_action( 'wp_print_styles', 'print_emoji_styles' );
+		remove_action( 'wp_enqueue_scripts', 'wp_enqueue_emoji_styles' );
+	}
 );
 
 /**

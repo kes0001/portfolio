@@ -27,7 +27,7 @@ const KANZAKI_HERO_TILE_COLUMNS = 2;
 const KANZAKI_HERO_TILE_REPEAT = 3;
 
 /** 各列の先頭から、遅延読み込みにしない枚数（開いた直後に見える分）。 */
-const KANZAKI_HERO_TILE_EAGER = 3;
+const KANZAKI_HERO_TILE_EAGER = 6;
 
 add_filter(
 	'render_block_core/html',
@@ -70,25 +70,28 @@ add_filter(
 		}
 
 		// 同じ並びを $repeat 回くり返した <ul> を作る。2回目以降は見た目だけの複製。
-		// 開いた直後に見えるのは各列の先頭 KANZAKI_HERO_TILE_EAGER 枚。そこだけ遅延読み込みを外して
-		// 最初の描画に間に合わせる（遅延のままだと、いちばん大きい絵の表示＝LCPが後ろへずれる）。
-		// ページ全体で最初の1枚にだけ fetchpriority="high" を付ける。
-		$first_tile = true;
-		$build_list = static function ( $class, $items, $repeat ) use ( &$first_tile ) {
-			$html = '<ul class="' . $class . '">';
+		// 開いた直後に見える分だけ遅延読み込みを外し、最初の描画に間に合わせる
+		//（遅延のままだと、いちばん大きい絵の表示＝LCPが後ろへずれる）。
+		// 見えるのは「左の列＝1回目の並び」「右の列＝2回目の並び」の先頭 KANZAKI_HERO_TILE_EAGER 枚。
+		// 右の列は逆向きに流すため、1回ぶん送った位置（＝2回目の並び）から始まる（_top.scss の hero-col-down）。
+		// 並びは天地中央に置くので、画面の中央に来るのは左の列の3枚目。そこにだけ fetchpriority="high" を付ける。
+		$build_list = static function ( $class, $items, $repeat, $column ) {
+			$visible_round = ( 1 === $column && $repeat > 1 ) ? 1 : 0;
+			$html          = '<ul class="' . $class . '">';
 			for ( $round = 0; $round < $repeat; $round++ ) {
 				foreach ( $items as $index => $tile ) {
-					$eager = ( 0 === $round && $index < KANZAKI_HERO_TILE_EAGER );
+					$eager = ( $round === $visible_round && $index < KANZAKI_HERO_TILE_EAGER );
 					$attr  = array(
 						'alt'      => $tile['title'],
-						'sizes'    => '(min-width: 1264px) 360px, (min-width: 768px) 240px, 55vw',
+						// スマホの実寸は約 60vw だが、あえて 34vw と申告して 300px 幅の画像を選ばせる。
+						// スマホでは本文の後ろに敷く背景で、傾けて流しているため、細部より軽さを取る
+						//（640px 幅だと12枚で約400KB。300px 幅なら約1/3）。
+						'sizes'    => '(min-width: 1264px) 360px, (min-width: 768px) 240px, 34vw',
 						'loading'  => $eager ? 'eager' : 'lazy',
 						'decoding' => 'async',
 					);
-					if ( $eager && $first_tile ) {
-						$attr['fetchpriority'] = 'high';
-						$first_tile            = false;
-					}
+					// コアは「ページで最初の大きい画像」に自動で high を付ける。狙った1枚だけにするため明示する。
+					$attr['fetchpriority'] = ( $eager && 0 === $column && 2 === $index ) ? 'high' : 'auto';
 					$html .= sprintf(
 						'<li class="p-top-hero__work"%s><a class="p-top-hero__work-link" href="%s"%s>%s</a></li>',
 						$round ? ' aria-hidden="true"' : '',
@@ -107,9 +110,9 @@ add_filter(
 		foreach ( $tiles as $index => $tile ) {
 			$columns[ $index % KANZAKI_HERO_TILE_COLUMNS ][] = $tile;
 		}
-		foreach ( $columns as $items ) {
+		foreach ( $columns as $column => $items ) {
 			if ( $items ) {
-				$html .= $build_list( 'p-top-hero__col', $items, KANZAKI_HERO_TILE_REPEAT );
+				$html .= $build_list( 'p-top-hero__col', $items, KANZAKI_HERO_TILE_REPEAT, $column );
 			}
 		}
 
