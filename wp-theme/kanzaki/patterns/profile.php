@@ -55,6 +55,9 @@
 <p class="p-top-profile__text">デザインの意図が実装で崩れないよう、余白・文字サイズ・色を先にルールとして決め、Figmaとコードで同じ値を使います。</p>
 <!-- /wp:paragraph -->
 <!-- wp:paragraph {"className":"p-top-profile__text"} -->
+<p class="p-top-profile__text">進め方は、小さく作って、見て、決めることの繰り返しです。画面を見て引っかかった所はそのままにせず、理由を確かめてから直します。足した要素が役に立っていないと分かれば、作ったあとでも外します。</p>
+<!-- /wp:paragraph -->
+<!-- wp:paragraph {"className":"p-top-profile__text"} -->
 <p class="p-top-profile__text">Webデザイナー兼フロントエンドとして、デザインと実装の両方に関われるチームで働きたいと考えています。</p>
 <!-- /wp:paragraph -->
 </div>
@@ -88,10 +91,10 @@
 <!-- wp:group {"className":"p-top-profile__fact","layout":{"type":"default"}} -->
 <div class="wp-block-group p-top-profile__fact">
 <!-- wp:paragraph {"className":"p-top-profile__fact-num"} -->
-<p class="p-top-profile__fact-num"><strong>100</strong>点</p>
+<p class="p-top-profile__fact-num">約<strong>1,000</strong>人</p>
 <!-- /wp:paragraph -->
 <!-- wp:paragraph {"className":"p-top-profile__fact-label"} -->
-<p class="p-top-profile__fact-label"><strong>表示速度</strong>PageSpeed Insights（デスクトップ全項目）</p>
+<p class="p-top-profile__fact-label"><strong>つけん島まつりの参加者</strong>告知LPの企画・デザイン・実装を担当</p>
 <!-- /wp:paragraph -->
 </div>
 <!-- /wp:group -->
