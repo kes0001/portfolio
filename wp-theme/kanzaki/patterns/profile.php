@@ -46,7 +46,7 @@
 <p class="p-top-profile__name-kana">かんざき まさひろ</p>
 <!-- /wp:paragraph -->
 <!-- wp:paragraph {"className":"p-top-profile__text"} -->
-<p class="p-top-profile__text">コーディングからキャリアを始め、いまはデザインから実装、公開後の計測までを一人で通して担当しています。実案件は、イベント公式サイトやコーポレートサイトなど6件です。</p>
+<p class="p-top-profile__text">印刷会社で販促物のデザインと入稿データ作成を担当したのち、Web制作へ移りました。Webはコーディングから始め、いまはデザインから実装、公開後の計測までを一人で通して担当しています。実案件は、イベント公式サイトやコーポレートサイトなど6件です。</p>
 <!-- /wp:paragraph -->
 <!-- wp:paragraph {"className":"p-top-profile__text"} -->
 <p class="p-top-profile__text">強みは、作る前に調べて言葉にすること。「第1回つけん島まつり」のLPでは類似イベント18件を調べたうえで、キャッチコピーと事前申込の導線を設計しました。</p>
