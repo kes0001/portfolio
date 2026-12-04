@@ -478,6 +478,27 @@
   max-width: 100%;
 }
 
+// 3点を横並び（ステッカーの色違い）。pair の flex-basis 240 だと本文幅に3点入らず1点が落ちるため、
+// md以上は等分で1行に収める。md未満は縦積みのまま、1点が画面を占めすぎんよう幅を抑える
+.p-work__variation-images--trio .p-work__variation-fig {
+  max-width: rem(240);
+
+  @include mq("md") {
+    flex: 1 1 0;
+    max-width: none;
+  }
+}
+
+.p-work__variation-images--trio {
+  @include mq("md") {
+    flex-direction: row;
+  }
+}
+
+.p-work__variation-images--trio .p-work__variation-fig img {
+  width: 100%;
+}
+
 // 仮画像プレースホルダー（画像差し替え前提の「準備中」表示）
 .p-work__placeholder {
   display: grid;

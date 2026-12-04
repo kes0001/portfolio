@@ -7,6 +7,8 @@
  *
  * 全体を標準ブロックで構成（エディタで見たまま編集できる）。
  * かなは RichText が span クラスを保持できないため独立した段落にしている。
+ * 数字の行（p-top-profile__facts）は、数字を strong、単位を地の文にして大きさを分ける。
+ * 説明も同じ手で、項目名を strong、補足を地の文にしている。
  *
  * @package kanzaki
  */
@@ -58,6 +60,41 @@
 </div>
 <!-- /wp:group -->
 
+</div>
+<!-- /wp:group -->
+
+<!-- wp:group {"className":"p-top-profile__facts","layout":{"type":"default"}} -->
+<div class="wp-block-group p-top-profile__facts">
+<!-- wp:group {"className":"p-top-profile__fact","layout":{"type":"default"}} -->
+<div class="wp-block-group p-top-profile__fact">
+<!-- wp:paragraph {"className":"p-top-profile__fact-num"} -->
+<p class="p-top-profile__fact-num"><strong>6</strong>件</p>
+<!-- /wp:paragraph -->
+<!-- wp:paragraph {"className":"p-top-profile__fact-label"} -->
+<p class="p-top-profile__fact-label"><strong>実案件の制作</strong>イベント公式サイト・コーポレートサイト・LP</p>
+<!-- /wp:paragraph -->
+</div>
+<!-- /wp:group -->
+<!-- wp:group {"className":"p-top-profile__fact","layout":{"type":"default"}} -->
+<div class="wp-block-group p-top-profile__fact">
+<!-- wp:paragraph {"className":"p-top-profile__fact-num"} -->
+<p class="p-top-profile__fact-num"><strong>18</strong>件</p>
+<!-- /wp:paragraph -->
+<!-- wp:paragraph {"className":"p-top-profile__fact-label"} -->
+<p class="p-top-profile__fact-label"><strong>設計前の調査</strong>つけん島まつりのLPで調べた類似イベント</p>
+<!-- /wp:paragraph -->
+</div>
+<!-- /wp:group -->
+<!-- wp:group {"className":"p-top-profile__fact","layout":{"type":"default"}} -->
+<div class="wp-block-group p-top-profile__fact">
+<!-- wp:paragraph {"className":"p-top-profile__fact-num"} -->
+<p class="p-top-profile__fact-num"><strong>100</strong>点</p>
+<!-- /wp:paragraph -->
+<!-- wp:paragraph {"className":"p-top-profile__fact-label"} -->
+<p class="p-top-profile__fact-label"><strong>表示速度</strong>PageSpeed Insights（デスクトップ全項目）</p>
+<!-- /wp:paragraph -->
+</div>
+<!-- /wp:group -->
 </div>
 <!-- /wp:group -->
 

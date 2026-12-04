@@ -729,6 +729,70 @@
   margin-top: var(--space-16);
 }
 
+// 数字の行：本文に書いた実数を、読まずに拾える形で段落の外に出す
+// 写真と本文の下に、淡い面のパネルとして全幅で置く（白地の節の中でここだけ面が変わり、流し見で目が止まる）
+// md未満は縦に3段（横並びにすると説明の列が細うなって語が割れる）、md以上は3列。区切りは罫1本
+.p-top-profile__facts {
+  display: grid;
+  margin-top: var(--space-48);
+  padding: var(--space-8) var(--space-24);
+  border-radius: var(--radius-card);
+  background-color: var(--color-canvas-alt);
+
+  @include mq("md") {
+    grid-template-columns: repeat(3, 1fr);
+    padding: var(--space-32) var(--space-8);
+  }
+}
+
+.p-top-profile__fact {
+  display: grid;
+  align-content: start;
+  gap: var(--space-8);
+  padding-block: var(--space-16);
+
+  @include mq("md") {
+    gap: var(--space-12);
+    padding: 0 var(--space-24);
+  }
+}
+
+.p-top-profile__fact + .p-top-profile__fact {
+  border-top: 1px solid var(--color-hairline);
+
+  @include mq("md") {
+    border-top: 0;
+    border-left: 1px solid var(--color-hairline);
+  }
+}
+
+.p-top-profile__fact-num {
+  font-size: var(--text-body);
+  font-weight: var(--font-weight-bold);
+  line-height: 1;
+  white-space: nowrap;
+}
+
+.p-top-profile__fact-num strong {
+  font-size: var(--text-hero);
+  font-weight: var(--font-weight-bold);
+  font-variant-numeric: tabular-nums;
+}
+
+.p-top-profile__fact-label {
+  font-size: var(--text-caption);
+  line-height: 1.6;
+  color: var(--color-ink-muted);
+  word-break: auto-phrase;
+}
+
+.p-top-profile__fact-label strong {
+  display: block;
+  font-size: var(--text-body);
+  font-weight: var(--font-weight-semibold);
+  color: var(--color-ink);
+}
+
 // ============================================================
 // スキル
 // ============================================================
@@ -1379,6 +1443,10 @@
   max-width: rem(560);
   margin-inline: auto;
   color: var(--color-ink-muted);
+}
+
+.p-top-contact__text + .p-top-contact__text {
+  margin-top: var(--space-8);
 }
 
 .p-top-contact__actions {

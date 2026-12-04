@@ -36,6 +36,9 @@ $kanzaki_icons = esc_url( get_theme_file_uri( 'assets/images/icons.svg' ) );
 <!-- wp:paragraph {"className":"p-top-contact__text"} -->
 <p class="p-top-contact__text">採用やお仕事のご相談など、お気軽にご連絡ください。下記フォームからお送りいただくか、メールでも承ります。</p>
 <!-- /wp:paragraph -->
+<!-- wp:paragraph {"className":"p-top-contact__text"} -->
+<p class="p-top-contact__text">出社・リモートのどちらでも勤務できます。職務経歴書は、ご連絡いただければお送りします。</p>
+<!-- /wp:paragraph -->
 
 <!-- wp:group {"className":"p-top-contact__form p-form","layout":{"type":"default"}} -->
 <div class="wp-block-group p-top-contact__form p-form">
