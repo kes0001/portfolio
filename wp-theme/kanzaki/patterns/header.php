@@ -5,8 +5,7 @@
  * Categories: kanzaki
  * Inserter: no
  *
- * ロゴはマーク画像（site-logo.webp）だけ。サイト名の文字は出さず、
- * 画像の alt（get_bloginfo で動的取得）をリンクの名前にする。
+ * ロゴは置かない（2026-12 本人判断：ポートフォリオには要らない）。ナビだけを右に寄せる。
  * スキップリンク・バーガーボタン・ナビは main.js の開閉機構と
  * aria 属性が必要なため HTML ブロックのまま維持する。
  *
@@ -23,10 +22,6 @@ $kanzaki_home = esc_url( home_url( '/' ) );
 <header class="wp-block-group l-header">
 <!-- wp:group {"className":"l-container l-header__inner","layout":{"type":"default"}} -->
 <div class="wp-block-group l-container l-header__inner">
-
-<!-- wp:html -->
-<a class="l-header__logo" href="<?php echo $kanzaki_home; // phpcs:ignore ?>"><img class="l-header__logo-mark" src="<?php echo esc_url( get_theme_file_uri( 'assets/images/site-logo.webp' ) ); ?>" alt="<?php echo esc_attr( get_bloginfo( 'name' ) ); ?>" width="278" height="270" /></a>
-<!-- /wp:html -->
 
 <!-- wp:html -->
 <button class="l-header__burger" aria-label="メニューを開く" aria-expanded="false" aria-controls="l-header-nav">

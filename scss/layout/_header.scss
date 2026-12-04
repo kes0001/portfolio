@@ -2,7 +2,7 @@
 
 // ============================================================
 // l-header — サイトヘッダー（sticky＋SPドロワー）
-// 細いバー＋ロゴ・ナビ・テーマトグルのみ。ボーダーや背景装飾は足さない。
+// 細いバー＋ナビのみ（ロゴは置かない）。ボーダーや背景装飾は足さない。
 // ============================================================
 .l-header {
   position: sticky;
@@ -16,7 +16,7 @@
   display: flex;
   flex-direction: row;
   align-items: center;
-  justify-content: space-between;
+  justify-content: flex-end; // ロゴを外したので、ナビ（SPはバーガー）を右へ寄せる
   gap: var(--space-16);
   padding-block: rem(4);
   min-height: rem(48);
@@ -26,33 +26,6 @@
     padding-block: 0;
     min-height: rem(48);
   }
-}
-
-.l-header__logo {
-  // 後続要素（nav・トグル・バーガー）を右へ寄せる
-  display: flex;
-  align-items: center;
-  gap: var(--space-8);
-  margin-inline-end: auto;
-  // ロゴタイプとして扱う：マークの極太ジオメトリに負けんよう
-  // 太く・わずかに大きく・字間は締める（間延びした0.05emをやめる）
-  font-size: rem(18);
-  font-weight: var(--font-weight-bold);
-  letter-spacing: 0.02em;
-  color: var(--color-logo);
-  text-decoration: none;
-}
-
-// ロゴマーク（#を象った site-logo。テキスト「KANZAKI」と横並び）
-.l-header__logo-mark {
-  inline-size: rem(28); // サイト名の文字を外し、マーク単体でロゴを担うため24→28
-  block-size: auto;
-}
-
-// WP: site-titleブロックは p.l-header__logo > a になる（静的サイトでは非マッチ）
-.l-header__logo a {
-  color: var(--color-ink);
-  text-decoration: none;
 }
 
 // ハンバーガーボタン（SP専用）
