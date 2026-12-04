@@ -26,6 +26,9 @@ const KANZAKI_HERO_TILE_COLUMNS = 2;
 /** 各列で同じ並びをくり返す回数（_top.scss の送り量＝列の高さの 1/3 と合わせる）。 */
 const KANZAKI_HERO_TILE_REPEAT = 3;
 
+/** 各列の先頭から、遅延読み込みにしない枚数（開いた直後に見える分）。 */
+const KANZAKI_HERO_TILE_EAGER = 3;
+
 add_filter(
 	'render_block_core/html',
 	function ( $block_content ) {
@@ -52,22 +55,14 @@ add_filter(
 			)
 		);
 
+		// 画像タグは並べるときに作る（最初に見える数枚だけ先読みにするため）。
 		$tiles = array();
 		foreach ( $works as $work ) {
 			$tiles[] = array(
 				'link'  => esc_url( get_permalink( $work ) ),
-				'image' => wp_get_attachment_image(
-					get_post_thumbnail_id( $work ),
-					'medium_large',
-					false,
-					array(
-						// リンクの名前になるので、画像の説明ではなく行き先（作品名）を入れる。
-						'alt'      => wp_strip_all_tags( get_the_title( $work ) ),
-						'sizes'    => '(min-width: 1264px) 360px, (min-width: 768px) 240px, 55vw',
-						'loading'  => 'lazy',
-						'decoding' => 'async',
-					)
-				),
+				'thumb' => get_post_thumbnail_id( $work ),
+				// リンクの名前になるので、画像の説明ではなく行き先（作品名）を入れる。
+				'title' => wp_strip_all_tags( get_the_title( $work ) ),
 			);
 		}
 		if ( ! $tiles ) {
@@ -75,16 +70,31 @@ add_filter(
 		}
 
 		// 同じ並びを $repeat 回くり返した <ul> を作る。2回目以降は見た目だけの複製。
-		$build_list = static function ( $class, $items, $repeat ) {
+		// 開いた直後に見えるのは各列の先頭 KANZAKI_HERO_TILE_EAGER 枚。そこだけ遅延読み込みを外して
+		// 最初の描画に間に合わせる（遅延のままだと、いちばん大きい絵の表示＝LCPが後ろへずれる）。
+		// ページ全体で最初の1枚にだけ fetchpriority="high" を付ける。
+		$first_tile = true;
+		$build_list = static function ( $class, $items, $repeat ) use ( &$first_tile ) {
 			$html = '<ul class="' . $class . '">';
 			for ( $round = 0; $round < $repeat; $round++ ) {
-				foreach ( $items as $tile ) {
+				foreach ( $items as $index => $tile ) {
+					$eager = ( 0 === $round && $index < KANZAKI_HERO_TILE_EAGER );
+					$attr  = array(
+						'alt'      => $tile['title'],
+						'sizes'    => '(min-width: 1264px) 360px, (min-width: 768px) 240px, 55vw',
+						'loading'  => $eager ? 'eager' : 'lazy',
+						'decoding' => 'async',
+					);
+					if ( $eager && $first_tile ) {
+						$attr['fetchpriority'] = 'high';
+						$first_tile            = false;
+					}
 					$html .= sprintf(
 						'<li class="p-top-hero__work"%s><a class="p-top-hero__work-link" href="%s"%s>%s</a></li>',
 						$round ? ' aria-hidden="true"' : '',
 						$tile['link'],
 						$round ? ' tabindex="-1"' : '',
-						$tile['image']
+						wp_get_attachment_image( $tile['thumb'], 'medium_large', false, $attr )
 					);
 				}
 			}

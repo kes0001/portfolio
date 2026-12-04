@@ -39,6 +39,28 @@ add_action(
 );
 
 /**
+ * プラグインが head に足す、描画を止める読み込みを外す（PageSpeed 対応）。
+ *
+ * - jQuery：CF7 Honeypot（3.9〜）が依存に持つため head に同期で入り、最初の描画を待たせる。
+ *   使うのはフッターの honeypot-refill.js だけなので、jQuery 本体もフッターへ送る。
+ * - honeypot-frontend.css：中身が 0 バイトなのに <link> だけ出て、往復1回ぶん描画を待たせる。
+ *   ハニーポット欄を隠す指定は自作の _form.scss にあるため、読み込みごと止める。
+ *
+ * プラグイン側の登録より後に走らせるため、優先度は 100。
+ */
+add_action(
+	'wp_enqueue_scripts',
+	function () {
+		foreach ( array( 'jquery', 'jquery-core', 'jquery-migrate' ) as $handle ) {
+			wp_scripts()->add_data( $handle, 'group', 1 );
+		}
+
+		wp_dequeue_style( 'cf7apps-honeypot-frontend' );
+	},
+	100
+);
+
+/**
  * フォント preload とテーマCSSのインライン出力。
  * 優先度2 = analytics(1) の直後・他の head 出力より前に置き、最初の描画に間に合わせる。
  */
