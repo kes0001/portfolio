@@ -164,7 +164,7 @@
 <!-- /wp:list-item --><!-- wp:list-item -->
 <li>GA4・Google Search Console の導入</li>
 <!-- /wp:list-item --><!-- wp:list-item -->
-<li>表示速度の改善（本サイトはデスクトップ全項目100点）</li>
+<li>表示速度の改善（PageSpeed Insights で実測）</li>
 <!-- /wp:list-item --></ul>
 <!-- /wp:list -->
 </div>

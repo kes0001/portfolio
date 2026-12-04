@@ -45,7 +45,7 @@ $kanzaki_icons = esc_url( get_theme_file_uri( 'assets/images/icons.svg' ) );
 <p class="p-top-note__text">何をどう作るかの判断と、品質の最終確認は自分で行いました。@layer によるカスケード管理、oklch() のカラートークン、WebPでの画像最適化も、このサイトで実際に使っています。</p>
 <!-- /wp:paragraph -->
 <!-- wp:paragraph {"className":"p-top-note__text"} -->
-<p class="p-top-note__text">公開後の運用も自分で行っています。レンタルサーバーへの公開、GA4・Google Search Console の導入、PageSpeed Insights での表示速度改善（デスクトップ全項目100点）まで、このサイトで実践しました。</p>
+<p class="p-top-note__text">公開後の運用も自分で行っています。レンタルサーバーへの公開、GA4・Google Search Console の導入、PageSpeed Insights での表示速度改善まで、このサイトで実践しました。</p>
 <!-- /wp:paragraph -->
 </div>
 <!-- /wp:group -->
