@@ -1,0 +1,57 @@
+@use "sass:meta";
+
+// ============================================================
+// EmDash 版の入口
+// デザインの正本はリポジトリ直下の scss/（WP版と共有）。
+// 層の順は scss/style.scss と同じにし、WP専用の2つだけ読まない：
+//   - pages/wp-bridge … WPコアの無レイヤーCSS・ブロックの包み要素との橋渡し
+//   - components/form … Contact Form 7 の出力用（EmDash版はフォームを持たない）
+// WP版の _wp-bridge にあった補いは要らない。EmDash版は静的版と同じ素のマークアップを
+// 書けるため、共有SCSSがそのまま効く。
+// ============================================================
+@layer reset, foundation, layout, components, pages, utilities;
+
+@layer reset {
+  @include meta.load-css("../../../css/reset");
+}
+
+@layer foundation {
+  @include meta.load-css("../../../scss/foundation/base");
+}
+
+// Roboto の読み込み先を EmDash版の場所で宣言し直す。
+// 共有の foundation/_base.scss は WP版の出力（assets/css → assets/fonts）に合わせた
+// url("../fonts/…") で、Vite はこれを scss/fonts/ 基準に読み替えてしまい見つからない。
+// 同じ記述子の @font-face は後に書いたほうが使われるので、ここで正しい場所を指す。
+// 中身（ウェイト幅・unicode-range）は _base.scss と同じにしておくこと。
+@font-face {
+  font-family: Roboto;
+  font-style: normal;
+  font-weight: 100 900;
+  font-display: swap;
+  src: url("../fonts/roboto-latin-vf.woff2") format("woff2");
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
+@layer layout {
+  @include meta.load-css("../../../scss/layout");
+}
+
+@layer components {
+  @include meta.load-css("../../../scss/components/section-title");
+  @include meta.load-css("../../../scss/components/button");
+  @include meta.load-css("../../../scss/components/card");
+  @include meta.load-css("../../../scss/components/accordion");
+  @include meta.load-css("../../../scss/components/tag");
+  @include meta.load-css("../../../scss/components/icon");
+}
+
+@layer pages {
+  @include meta.load-css("../../../scss/pages/top");
+  @include meta.load-css("../../../scss/pages/work-detail");
+  @include meta.load-css("../../../scss/pages/motion");
+}
+
+@layer utilities {
+  @include meta.load-css("../../../scss/utilities");
+}

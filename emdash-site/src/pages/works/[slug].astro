@@ -1,0 +1,146 @@
+---
+/**
+ * 作品詳細
+ * WP版の templates/single-works.html と patterns/work-detail-header.php・
+ * work-detail-cta.php・work-footer-nav.php、inc/ の表示フィルタ
+ * （work-buttons / pager-thumbs / adjacent-works / view-transition）をまとめたもの。
+ */
+import { decodeSlug, getEmDashEntry } from "emdash";
+import { Image } from "emdash/ui";
+import Base from "../../layouts/Base.astro";
+import WorkBody from "../../components/work/WorkBody.astro";
+import { adjacentWorks, getWorks, hasDeviceFrame } from "../../lib/works";
+import { withTitleBreaks } from "../../lib/titleBreaks";
+import { SITE_NAME } from "../../lib/site";
+
+const slug = decodeSlug(Astro.params.slug);
+if (!slug) return Astro.rewrite("/404");
+
+const [{ entry: work, error, cacheHint }, works] = await Promise.all([
+	getEmDashEntry("works", slug),
+	getWorks(),
+]);
+if (error) throw error;
+if (!work) return Astro.rewrite("/404");
+if (Astro.cache?.enabled) {
+	Astro.cache.set(cacheHint);
+	Astro.cache.set(works.cacheHint);
+}
+
+const { data } = work;
+const { prev, next } = adjacentWorks(works.entries, work.id);
+const frame = hasDeviceFrame(work);
+const pager = [
+	{ work: prev, label: "← Prev", modifier: "prev" },
+	{ work: next, label: "Next →", modifier: "next" },
+].filter((p) => p.work);
+---
+
+<Base
+	title={`${data.title} | ${SITE_NAME}`}
+	description={data.excerpt ?? ""}
+	productionPath={`/works/${work.id}/`}
+	image={data.featured_image?.src}
+	content={{ collection: "works", id: data.id, slug: work.id }}
+>
+	<article class="p-work">
+		<div class="l-container">
+			<p class="p-work__back-nav"><a href="/#works">Worksに戻る</a></p>
+			{data.eyebrow && <p class="p-work__eyebrow" {...work.edit.eyebrow}>{data.eyebrow}</p>}
+			<h1 class="p-work__title" {...work.edit.title}>{withTitleBreaks(data.title)}</h1>
+			{data.subtitle && <p class="p-work__title-note" {...work.edit.subtitle}>{data.subtitle}</p>}
+			{data.excerpt && <p class="p-work__lead" {...work.edit.excerpt}>{data.excerpt}</p>}
+
+			<div class="p-work__meta">
+				{
+					data.role && (
+						<div class="p-work__meta-item">
+							<span class="p-work__meta-label">Role</span>
+							<span class="p-work__meta-value">{data.role}</span>
+						</div>
+					)
+				}
+				{
+					data.tools && (
+						<div class="p-work__meta-item">
+							<span class="p-work__meta-label">Tools</span>
+							<span class="p-work__meta-value">{data.tools}</span>
+						</div>
+					)
+				}
+			</div>
+
+			{
+				(data.site_url || data.figma_url) && (
+					<div class="p-work__actions">
+						{data.site_url && (
+							<a class="c-button c-button--primary" href={data.site_url} target="_blank" rel="noopener">
+								<svg class="c-icon" aria-hidden="true">
+									<use href="/images/icons.svg#arrow-up-right-from-square" />
+								</svg>
+								公開サイトを見る
+							</a>
+						)}
+						{data.figma_url && (
+							<a class="c-button c-button--secondary" href={data.figma_url} target="_blank" rel="noopener">
+								<svg class="c-icon" aria-hidden="true">
+									<use href="/images/icons.svg#figma" />
+								</svg>
+								デザインデータを見る
+							</a>
+						)}
+					</div>
+				)
+			}
+
+			<div class="p-work__device">
+				<Image
+					image={data.featured_image}
+					class="p-work__thumbnail"
+					style={`view-transition-name: work-${work.id}`}
+					sizes="(min-width: 820px) 780px, 100vw"
+					priority
+					fetchpriority="high"
+				/>
+				{
+					frame && (
+						<img
+							class="p-work__device-frame"
+							src="/images/device-macbook.webp"
+							alt=""
+							width="2020"
+							height="1318"
+							decoding="async"
+						/>
+					)
+				}
+			</div>
+
+			<WorkBody blocks={data.body} />
+
+			<div class="p-work__cta">
+				<p class="p-work__cta-text">この作品の制作意図や工夫について、詳しくお話しできます。お気軽にご連絡ください。</p>
+				<a class="c-button c-button--primary" href="/#contact">お問い合わせ</a>
+			</div>
+
+			<nav class="p-work__pager" aria-label="前後の作品">
+				{
+					pager.map(({ work: w, label, modifier }) => (
+						<a class={`p-work__pager-link p-work__pager-link--${modifier}`} href={`/works/${w!.id}/`}>
+							<span class="p-work__pager-thumb">
+								<Image image={w!.data.featured_image} alt="" sizes="112px" loading="lazy" decoding="async" />
+							</span>
+							<span class="p-work__pager-body">
+								<span class="p-work__pager-label">{label}</span>
+								<span class="p-work__pager-title">{withTitleBreaks(w!.data.title)}</span>
+								{w!.data.subtitle && <span class="p-work__pager-note">{w!.data.subtitle}</span>}
+							</span>
+						</a>
+					))
+				}
+			</nav>
+
+			<p class="p-work__footer-nav"><a href="/#works">Worksに戻る</a></p>
+		</div>
+	</article>
+</Base>

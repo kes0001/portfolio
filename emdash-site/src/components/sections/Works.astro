@@ -1,0 +1,45 @@
+---
+/** 作品一覧（WP版 patterns/works-section.php。Query Loop 2本 → 主作品／その他の制作） */
+import WorkCard from "../WorkCard.astro";
+import { splitWorks, type Work } from "../../lib/works";
+
+interface Props {
+	works: Work[];
+}
+
+const { main, sub } = splitWorks(Astro.props.works);
+---
+
+<section class="p-top-section p-top-section--alt js-reveal" id="works">
+	<div class="l-container">
+		<div class="c-section-title">
+			<p class="c-section-title__en">Works</p>
+			<h2 class="c-section-title__jp">作品</h2>
+		</div>
+		<p class="p-top-works__lead">
+			デザインから実装まで一貫して制作した作品です。気になる作品は、カードから詳細ページで制作プロセスをご覧いただけます。
+		</p>
+		<div class="p-top-section__body">
+			<ul class="p-top-works__grid">
+				{
+					main.map((work) => (
+						<li>
+							<WorkCard work={work} />
+						</li>
+					))
+				}
+			</ul>
+			<h3 class="p-top-works__sub-title">その他の制作</h3>
+			<p class="p-top-works__sub-lead">練習作品や、バナー・ロゴなど小さな単位の制作物です。</p>
+			<ul class="p-top-works__grid p-top-works__grid--sub">
+				{
+					sub.map((work) => (
+						<li>
+							<WorkCard work={work} headingLevel={4} />
+						</li>
+					))
+				}
+			</ul>
+		</div>
+	</div>
+</section>

@@ -1,0 +1,154 @@
+---
+/**
+ * 作品本文（blocks フィールド）の描画
+ * WP版の本文（ブロックエディターの group＋独自クラス）と同じ構造・クラスで出す。
+ */
+import { Image } from "emdash/ui";
+import WorkText from "./WorkText.astro";
+import { groupBody, type BodyBlock } from "../../lib/workBody";
+
+interface Props {
+	blocks: BodyBlock[] | undefined;
+}
+
+const sections = groupBody(Astro.props.blocks);
+
+// 本文カラム（820px）に収まる図版の sizes
+const FIGURE_SIZES = "(min-width: 820px) 780px, 100vw";
+
+type ImageValue = Parameters<typeof Image>[0]["image"];
+type VariationImage = { image: ImageValue; caption?: string; display_width?: number };
+const field = <T,>(block: BodyBlock, name: string) => (block as unknown as Record<string, unknown>)[name] as T;
+
+// 表示幅があれば width/height 属性をその大きさにする（高さは画像の縦横比から）。
+// CSS は max-width: 100%; height: auto なので、本文より広い指定は本文幅に収まる
+const displaySize = ({ image, display_width }: VariationImage) => {
+	if (!display_width || typeof image !== "object" || !image?.width || !image.height) return {};
+	return { width: display_width, height: Math.round((image.height * display_width) / image.width) };
+};
+---
+
+<div class="p-work__body">
+	{
+		sections.map((section) => (
+			<section class="p-work__section">
+				{section.heading && (
+					<h2 class="p-work__section-title">
+						{field<string>(section.heading, "title_en") && (
+							<span class="p-work__section-title-en">{field<string>(section.heading, "title_en")}</span>
+						)}
+						{field<string>(section.heading, "title")}
+					</h2>
+				)}
+
+				{section.items.map((item) => {
+					if (item.kind === "variations")
+						return (
+							<div class="p-work__variations">
+								{item.blocks.map((v) => {
+									const layout = field<string>(v, "layout");
+									const label = field<string>(v, "label");
+									const text = field<Parameters<typeof WorkText>[0]["value"]>(v, "text");
+									const hasText = Boolean(text?.length);
+									const images = (
+										<div
+											class:list={[
+												"p-work__variation-images",
+												layout && layout !== "default" && `p-work__variation-images--${layout}`,
+											]}
+										>
+											{field<VariationImage[]>(v, "images").map((img) => (
+												<figure class="p-work__variation-fig">
+													<Image
+														image={img.image}
+														sizes={FIGURE_SIZES}
+														loading="lazy"
+														decoding="async"
+														{...displaySize(img)}
+													/>
+													{img.caption && <figcaption class="p-work__variation-fig-cap">{img.caption}</figcaption>}
+												</figure>
+											))}
+										</div>
+									);
+									// ラベルも説明も無い横並び（印刷物・ステッカー）は包みを挟まない
+									return label || hasText ? (
+										<div class="p-work__variation">
+											{label && <p class="p-work__variation-label">{label}</p>}
+											{images}
+											{hasText && <WorkText value={text} paragraphClass="p-work__variation-text" />}
+										</div>
+									) : (
+										images
+									);
+								})}
+							</div>
+						);
+
+					if (item.kind === "gallery")
+						return (
+							<div class="p-work__gallery">
+								{item.blocks.map((g) => (
+									<div class="p-work__gallery-item">
+										<figure class="p-work__gallery-fig">
+											<Image image={field<ImageValue>(g, "image")} sizes="(min-width: 768px) 360px, 100vw" loading="lazy" decoding="async" />
+										</figure>
+										<div class="p-work__gallery-body">
+											<h3 class="p-work__gallery-title">{field<string>(g, "title")}</h3>
+											{field<string>(g, "text") && <p class="p-work__gallery-text">{field<string>(g, "text")}</p>}
+											{field<string>(g, "link_url") && (
+												<p class="p-work__gallery-link">
+													<a href={field<string>(g, "link_url")} target="_blank" rel="noopener">
+														{field<string>(g, "link_label") || "サイトを見る"}
+													</a>
+												</p>
+											)}
+										</div>
+									</div>
+								))}
+							</div>
+						);
+
+					const { block } = item;
+					switch (block._type) {
+						case "work_text":
+							return <WorkText value={field(block, "body")} />;
+						case "work_figure":
+							return (
+								<figure class="p-work__figure">
+									<Image image={field<ImageValue>(block, "image")} sizes={FIGURE_SIZES} loading="lazy" decoding="async" />
+									{field<string>(block, "caption") && (
+										<figcaption class="p-work__figure-cap">{field<string>(block, "caption")}</figcaption>
+									)}
+								</figure>
+							);
+						case "work_spec":
+							return (
+								<div class="p-work__spec">
+									{field<{ term: string; desc: string }[]>(block, "rows").map((row) => (
+										<div>
+											<p class="p-work__spec-term">{row.term}</p>
+											<p class="p-work__spec-desc">{row.desc}</p>
+										</div>
+									))}
+								</div>
+							);
+						case "work_cases":
+							return (
+								<div class="p-work__cases">
+									{field<{ label: string; text: string }[]>(block, "items").map((c) => (
+										<div class="p-work__case">
+											<p class="p-work__case-label">{c.label}</p>
+											<p class="p-work__case-text">{c.text}</p>
+										</div>
+									))}
+								</div>
+							);
+						default:
+							return null;
+					}
+				})}
+			</section>
+		))
+	}
+</div>

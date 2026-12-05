@@ -1,0 +1,41 @@
+{
+	"$schema": "node_modules/wrangler/config-schema.json",
+	"name": "kanzaki-emdash",
+	"main": "./src/worker.ts",
+	"compatibility_date": "2026-02-24",
+	"compatibility_flags": ["nodejs_compat"],
+	"d1_databases": [
+		{
+			"binding": "DB",
+			"database_name": "kanzaki-emdash",
+			// 初回の公開で自動作成されたもの（emdash migrate が UUID を要る）
+			"database_id": "ad546a6e-3fe6-412c-8a1f-e4f979175806",
+		},
+	],
+	// Astro のセッション用（@astrojs/cloudflare が使う）。初回の公開で作られたものを指す
+	"kv_namespaces": [
+		{
+			"binding": "SESSION",
+			"id": "68359a3ece544241b1e64fab96a0f136",
+		},
+	],
+	"r2_buckets": [
+		{
+			"binding": "MEDIA",
+			"bucket_name": "kanzaki-emdash-media",
+		},
+	],
+	// Co-editing rooms, one Durable Object per entry being edited
+	"durable_objects": {
+		"bindings": [{ "name": "EMDASH_ROOMS", "class_name": "EmDashRoom" }],
+	},
+	"exports": {
+		"EmDashRoom": { "type": "durable-object", "storage": "sqlite" },
+	},
+	// Sandboxed plugins require Worker Loader, available on Workers paid plans. Uncomment to enable:
+	// "worker_loaders": [{ "binding": "LOADER" }],
+	// General maintenance cron trigger
+	"triggers": {
+		"crons": ["* * * * *"],
+	},
+}

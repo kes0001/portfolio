@@ -1,0 +1,71 @@
+---
+/**
+ * プロフィール（WP版 patterns/profile.php）
+ * 写真は静的版と同じ picture で包む。kiso の picture{display:contents} で
+ * source が空のフレックス項目になり、写真の前に1ギャップ分の空きが出る＝WP版と同じ見た目。
+ */
+const facts = [
+	{ num: ["", "6", "件"], title: "実案件の制作", note: "イベント公式サイト・コーポレートサイト・LP" },
+	{ num: ["", "18", "件"], title: "設計前の調査", note: "つけん島まつりのLPで調べた類似イベント" },
+	{ num: ["約", "1,000", "人"], title: "つけん島まつりの参加者", note: "告知LPの企画・デザイン・実装を担当" },
+];
+---
+
+<section class="p-top-section js-reveal" id="profile">
+	<div class="l-container">
+		<div class="c-section-title">
+			<p class="c-section-title__en">Profile</p>
+			<h2 class="c-section-title__jp">プロフィール</h2>
+		</div>
+		<div class="p-top-section__body p-top-profile__inner">
+			<picture>
+				<source srcset="/images/prof-800.webp" type="image/webp" />
+				<img
+					class="p-top-profile__photo"
+					src="/images/prof-800.webp"
+					alt="神﨑勝弘のプロフィール写真"
+					width="600"
+					height="800"
+					loading="lazy"
+					decoding="async"
+				/>
+			</picture>
+			<div>
+				<p class="p-top-profile__name">神﨑 勝弘</p>
+				<p class="p-top-profile__name-kana">かんざき まさひろ</p>
+				<p class="p-top-profile__text">
+					印刷会社で販促物のデザインと入稿データ作成を担当したのち、Web制作へ移りました。Webはコーディングから始め、いまはデザインから実装、公開後の計測までを一人で通して担当しています。実案件は、イベント公式サイトやコーポレートサイトなど6件です。
+				</p>
+				<p class="p-top-profile__text">
+					強みは、作る前に調べて言葉にすること。「第1回つけん島まつり」のLPでは類似イベント18件を調べたうえで、キャッチコピーと事前申込の導線を設計しました。
+				</p>
+				<p class="p-top-profile__text">
+					デザインの意図が実装で崩れないよう、余白・文字サイズ・色を先にルールとして決め、Figmaとコードで同じ値を使います。
+				</p>
+				<p class="p-top-profile__text">
+					進め方は、小さく作って、見て、決めることの繰り返しです。画面を見て引っかかった所はそのままにせず、理由を確かめてから直します。足した要素が役に立っていないと分かれば、作ったあとでも外します。
+				</p>
+				<p class="p-top-profile__text">
+					Webデザイナー兼フロントエンドとして、デザインと実装の両方に関われるチームで働きたいと考えています。
+				</p>
+			</div>
+		</div>
+		<div class="p-top-profile__facts">
+			{
+				facts.map(({ num: [pre, value, unit], title, note }) => (
+					<div class="p-top-profile__fact">
+						<p class="p-top-profile__fact-num">
+							{pre}
+							<strong>{value}</strong>
+							{unit}
+						</p>
+						<p class="p-top-profile__fact-label">
+							<strong>{title}</strong>
+							{note}
+						</p>
+					</div>
+				))
+			}
+		</div>
+	</div>
+</section>

@@ -1,0 +1,17 @@
+---
+import Base from "../layouts/Base.astro";
+import { SITE_NAME } from "../lib/site";
+---
+
+<Base title={`ページが見つかりません | ${SITE_NAME}`} description="お探しのページは見つかりませんでした。" productionPath="/">
+	<section class="p-top-section">
+		<div class="l-container">
+			<div class="c-section-title">
+				<p class="c-section-title__en">Not Found</p>
+				<h1 class="c-section-title__jp">ページが見つかりません</h1>
+			</div>
+			<p class="p-top-works__lead">お探しのページは移動したか、削除された可能性があります。</p>
+			<p class="p-top-section__body"><a class="c-button c-button--primary" href="/">トップページへ戻る</a></p>
+		</div>
+	</section>
+</Base>

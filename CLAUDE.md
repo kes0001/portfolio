@@ -17,6 +17,7 @@
 - テンプレート不使用・自前のコーディングルールに基づく実装そのものを「作品」として見せる
 - 作品カードは「担当範囲」1行まで（ラベルなし・ミュート小文字）。「工夫」は詳細ページが語る——一覧の仕事は見つけて選ばせること（制作期間は記載しない方針）
 - 詳細な制作プロセスは各作品の詳細ページ（WPのカスタム投稿 works）へリンク（サマリーはカード側に書く）
+- EmDash版（`emdash-site/`、Cloudflare Workers）は「新しい技術にも追いついとる」ことを見せるための別実装。正本はWP版で、`scss/` を直すと両方の見た目が変わる。作品データは `emdash-site/scripts/build-seed.mjs` でWP版から作り直す
 - 静的HTML版（`index.html`・`works/*.html`・`css/style.css`）は 2026-11 に削除済み。サイトの実体は WPテーマ（`wp-theme/kanzaki/`）だけ。最後の状態は git タグ `static-final` にある
 
 ## 技術スタック
@@ -35,6 +36,7 @@
 portfolio/
 ├── CLAUDE.md
 ├── wp-theme/kanzaki/     ← WPブロックテーマ（サイトの実体。Localへはシンボリックリンク）
+├── emdash-site/          ← EmDash版（同じ scss/ を読む別実装・noindex。詳細は emdash-site/README.md）
 ├── favicon.svg           ← 手書きSVGファビコン（テーマへコピーする元）
 ├── works/                ← 作品の実物サイト一式（本番 /demo/ の元。詳細ページはWP側）
 ├── docs/

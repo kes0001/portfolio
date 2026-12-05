@@ -1,0 +1,65 @@
+---
+/**
+ * 本文ブロック（Portable Text）の描画
+ * 中身は段落・箇条書き・太字・リンクだけなので、クラスを確実に
+ * WP版と同じにするため自前で描く（p.p-work__text / ul.p-work__list）。
+ */
+type Span = { _type: "span"; _key: string; text: string; marks?: string[] };
+type MarkDef = { _type: string; _key: string; href?: string; blank?: boolean };
+type PtBlock = {
+	_type: string;
+	_key: string;
+	listItem?: string;
+	markDefs?: MarkDef[];
+	children?: Span[];
+};
+
+interface Props {
+	value: PtBlock[] | undefined;
+	/** 段落のクラス。バリエーションの説明は p-work__variation-text */
+	paragraphClass?: string;
+}
+
+const { value = [], paragraphClass = "p-work__text" } = Astro.props;
+
+// 続く箇条書きの項目を1つの ul にまとめる
+type Group = { kind: "p"; block: PtBlock } | { kind: "ul"; key: string; items: PtBlock[] };
+const groups: Group[] = [];
+for (const block of value) {
+	if (block._type !== "block") continue;
+	const last = groups.at(-1);
+	if (block.listItem && last?.kind === "ul") last.items.push(block);
+	else if (block.listItem) groups.push({ kind: "ul", key: block._key, items: [block] });
+	else groups.push({ kind: "p", block });
+}
+
+const linkOf = (block: PtBlock, span: Span) =>
+	block.markDefs?.find((d) => d._type === "link" && span.marks?.includes(d._key));
+---
+
+{
+	groups.map((group) => {
+		const renderSpans = (block: PtBlock) =>
+			(block.children ?? []).map((span) => {
+				const link = linkOf(block, span);
+				const strong = span.marks?.includes("strong");
+				const text = strong ? <strong>{span.text}</strong> : span.text;
+				return link ? (
+					<a href={link.href} {...(link.blank ? { target: "_blank", rel: "noopener" } : {})}>
+						{text}
+					</a>
+				) : (
+					text
+				);
+			});
+		return group.kind === "p" ? (
+			<p class={paragraphClass}>{renderSpans(group.block)}</p>
+		) : (
+			<ul class="p-work__list">
+				{group.items.map((item) => (
+					<li>{renderSpans(item)}</li>
+				))}
+			</ul>
+		);
+	})
+}

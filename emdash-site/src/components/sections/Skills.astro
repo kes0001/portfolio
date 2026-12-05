@@ -1,0 +1,108 @@
+---
+/**
+ * スキル（WP版 patterns/skills.php）
+ * アイコンは静的版と同じ SVG スプライト（WP版は段落に SVG を置けんため CSS の mask で代替）。
+ * 「本サイト」は WP版のことなので、EmDash版では「WordPress版の本サイト」と書き分ける。
+ */
+const skills = [
+	{
+		icon: "html5",
+		name: "HTML / CSS（SCSS）",
+		solid: true,
+		meta: "実案件で使用",
+		points: [
+			"デザインカンプを崩さず再現するレスポンシブ実装",
+			"BEMとデザイントークンで書き方をルール化",
+			"@layer / oklch() などモダンCSS（本サイトで使用）",
+		],
+	},
+	{
+		icon: "figma",
+		name: "Figma",
+		solid: true,
+		meta: "実案件で使用",
+		points: [
+			"LP・コーポレートサイトのデザイン",
+			"auto-layoutとコンポーネントで組む、再利用できるデータ",
+			"コーダーが迷わない命名と余白で受け渡し",
+		],
+	},
+	{
+		icon: "js",
+		name: "JavaScript",
+		solid: true,
+		meta: "実案件で使用",
+		points: [
+			"スライダー・アコーディオン・ドロワーのUI実装",
+			"スクロール連動・画面遷移の演出（本サイトで使用）",
+			"「動きを減らす」設定に合わせて演出を止める設計",
+		],
+	},
+	{
+		icon: "wordpress",
+		name: "WordPress / PHP",
+		solid: false,
+		meta: "本サイトで実践",
+		points: ["オリジナルのブロックテーマを自作（WordPress版の本サイト）", "既存テーマのカスタマイズ"],
+	},
+	{
+		icon: "palette",
+		name: "Photoshop / Illustrator",
+		solid: true,
+		meta: "実案件で使用",
+		points: [
+			"バナー・ロゴ制作（ターゲット別に複数案を提案）",
+			"チラシの入稿データ作成、Web用画像の書き出し・軽量化",
+		],
+	},
+	{
+		icon: "robot",
+		name: "AI活用（Claude Code）",
+		solid: true,
+		meta: "実案件で使用",
+		points: ["実案件で構成から実装まで活用（津堅ハーリーほか）", "設計の判断と品質の最終確認は自分で行う"],
+	},
+	{
+		icon: "chart",
+		name: "サイト公開・計測設定",
+		solid: true,
+		meta: "実案件で使用",
+		points: [
+			"サーバーへの公開（独自ドメイン・SSL・WordPress移行）",
+			"GA4・Google Search Console の導入",
+			"表示速度の改善（WordPress版の本サイトはモバイルでパフォーマンス98／2026年12月実測）",
+		],
+	},
+];
+---
+
+<section class="p-top-section p-top-section--alt js-reveal" id="skills">
+	<div class="l-container">
+		<div class="c-section-title">
+			<p class="c-section-title__en">Skills</p>
+			<h2 class="c-section-title__jp">スキル</h2>
+		</div>
+		<div class="p-top-section__body">
+			<ul class="p-top-skills__list">
+				{
+					skills.map((skill) => (
+						<li class="p-top-skills__item">
+							<span class="p-top-skills__icon" aria-hidden="true">
+								<svg class="c-icon">
+									<use href={`/images/icons.svg#${skill.icon}`} />
+								</svg>
+							</span>
+							<h3 class="p-top-skills__name">{skill.name}</h3>
+							<p class:list={["p-top-skills__meta", skill.solid && "p-top-skills__meta--solid"]}>{skill.meta}</p>
+							<ul class="p-top-skills__points">
+								{skill.points.map((point) => (
+									<li>{point}</li>
+								))}
+							</ul>
+						</li>
+					))
+				}
+			</ul>
+		</div>
+	</div>
+</section>

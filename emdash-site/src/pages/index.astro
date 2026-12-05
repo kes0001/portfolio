@@ -1,0 +1,28 @@
+---
+/**
+ * トップ（WP版 templates/front-page.html と同じ順に節を並べる）
+ */
+import Base from "../layouts/Base.astro";
+import Hero from "../components/sections/Hero.astro";
+import Works from "../components/sections/Works.astro";
+import Profile from "../components/sections/Profile.astro";
+import Skills from "../components/sections/Skills.astro";
+import Service from "../components/sections/Service.astro";
+import AboutSite from "../components/sections/AboutSite.astro";
+import Contact from "../components/sections/Contact.astro";
+import { getWorks } from "../lib/works";
+import { FRONT_DESC, FRONT_TITLE } from "../lib/site";
+
+const works = await getWorks();
+if (Astro.cache?.enabled) Astro.cache.set(works.cacheHint);
+---
+
+<Base title={FRONT_TITLE} description={FRONT_DESC} productionPath="/">
+	<Hero works={works.entries} />
+	<Works works={works.entries} />
+	<Profile />
+	<Skills />
+	<Service />
+	<AboutSite />
+	<Contact />
+</Base>

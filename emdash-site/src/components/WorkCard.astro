@@ -1,0 +1,56 @@
+---
+/**
+ * 作品カード（トップの Works）
+ * WP版はブロックの組み合わせ＋PHPフィルタ（card-tags.php・block-bindings.php）で
+ * 表示時に組み替えていた。ここでは最初から完成形のマークアップを書く。
+ * 形は静的版と同じ a.c-card（カード全体が1つのリンク）。
+ */
+import { Image } from "emdash/ui";
+import { categoryLabels, type Work } from "../lib/works";
+import { withTitleBreaks } from "../lib/titleBreaks";
+
+interface Props {
+	work: Work;
+	/** 主作品は h3、「その他の制作」は小見出しの下なので h4 */
+	headingLevel?: 3 | 4;
+}
+
+const { work, headingLevel = 3 } = Astro.props;
+const { data } = work;
+const Heading = headingLevel === 4 ? "h4" : "h3";
+const tags = categoryLabels(work);
+---
+
+<a class="c-card" href={`/works/${work.id}/`}>
+	<div class="c-card__media">
+		<Image
+			image={data.featured_image}
+			class="c-card__thumbnail"
+			style={`view-transition-name: work-${work.id}`}
+			sizes="(min-width: 1280px) 560px, (min-width: 768px) 50vw, 100vw"
+			loading="lazy"
+			decoding="async"
+		/>
+	</div>
+	<div class="c-card__body">
+		<div class="c-card__tags">
+			{data.badge && <span class="c-card__tag c-card__tag--badge">{data.badge}</span>}
+			{tags.map((label) => <span class="c-card__tag">{label}</span>)}
+		</div>
+		<Heading class="c-card__title">{withTitleBreaks(data.title)}</Heading>
+		{data.subtitle && <p class="c-card__title-note">{data.subtitle}</p>}
+		<div class="c-card__meta">
+			{
+				data.role && (
+					<p class="c-card__roles">
+						<svg class="c-icon" aria-hidden="true">
+							<use href="/images/icons.svg#palette" />
+						</svg>
+						{data.role}
+					</p>
+				)
+			}
+			<span class="c-card__action">詳細を見る</span>
+		</div>
+	</div>
+</a>

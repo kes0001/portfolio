@@ -1,0 +1,118 @@
+---
+/**
+ * 全ページ共通の外枠（head・ヘッダー・フッター）
+ * WP版の inc/seo.php・inc/enqueue.php・patterns/header.php・footer.php にあたる。
+ *
+ * このサイトは kanzaki-web.com（WP版）と中身が同じ「別の実装」なので、
+ * 検索エンジンには出さず（noindex）、canonical は本番の同じページを指す。
+ */
+import { EmDashHead, EmDashBodyStart, EmDashBodyEnd } from "emdash/ui";
+import { createPublicPageContext } from "emdash/page";
+import fontUrl from "../fonts/roboto-latin-vf.woff2?url";
+import "../styles/style.scss";
+import { PRODUCTION_ORIGIN, SITE_NAME } from "../lib/site";
+
+interface Props {
+	/** <title> にそのまま入れる文字列 */
+	title: string;
+	description: string;
+	/** 本番（WP版）での同じページのパス。例: "/" "/works/hogushi/" */
+	productionPath: string;
+	image?: string | null;
+	content?: { collection: string; id: string; slug?: string | null };
+}
+
+const { title, description, productionPath, image, content } = Astro.props;
+const canonical = new URL(productionPath, PRODUCTION_ORIGIN).href;
+
+const pageCtx = createPublicPageContext({
+	Astro,
+	kind: content ? "content" : "custom",
+	pageType: content ? "article" : "website",
+	title,
+	pageTitle: title,
+	description,
+	canonical,
+	image: image ?? new URL("/images/ogp.png", Astro.url).href,
+	content,
+	siteName: SITE_NAME,
+	seo: { robots: "noindex, follow" },
+});
+
+const nav = [
+	{ href: "/#works", label: "Works" },
+	{ href: "/#profile", label: "Profile" },
+	{ href: "/#skills", label: "Skills" },
+	{ href: "/#service", label: "Service" },
+	{ href: "/#contact", label: "Contact" },
+];
+const year = new Date().getFullYear();
+---
+
+<!doctype html>
+<html lang="ja">
+	<head>
+		<meta charset="UTF-8" />
+		<meta name="viewport" content="width=device-width, initial-scale=1" />
+		<title>{title}</title>
+		<link rel="preload" href={fontUrl} as="font" type="font/woff2" crossorigin />
+		<link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+		<link rel="apple-touch-icon" href="/images/apple-touch-icon.png" />
+		<meta name="theme-color" content="#ffffff" />
+		<EmDashHead page={pageCtx} />
+	</head>
+	<body>
+		<EmDashBodyStart page={pageCtx} />
+		<a class="u-skip-link" href="#main">本文へスキップ</a>
+		<header class="l-header">
+			<div class="l-container l-header__inner">
+				<button
+					class="l-header__burger"
+					aria-label="メニューを開く"
+					aria-expanded="false"
+					aria-controls="l-header-nav"
+				>
+					<span class="l-header__burger-bar"></span>
+					<span class="l-header__burger-bar"></span>
+					<span class="l-header__burger-bar"></span>
+				</button>
+				<nav id="l-header-nav" class="l-header__nav" aria-label="メインナビゲーション">
+					<ul class="l-header__nav-list">
+						{
+							nav.map((item) => (
+								<li>
+									<a class="l-header__nav-link" href={item.href}>
+										{item.label}
+									</a>
+								</li>
+							))
+						}
+					</ul>
+				</nav>
+			</div>
+		</header>
+
+		<main id="main">
+			<slot />
+		</main>
+
+		<footer class="l-footer">
+			<div class="l-container l-footer__inner">
+				<ul class="l-footer__links">
+					<li>
+						<a class="l-footer__link" href="mailto:kanmasa30@icloud.com">
+							<svg class="c-icon" aria-hidden="true"><use href="/images/icons.svg#envelope"></use></svg>
+							kanmasa30@icloud.com
+						</a>
+					</li>
+				</ul>
+				<p class="l-footer__copyright">&copy; {year} KANZAKI</p>
+			</div>
+		</footer>
+		<EmDashBodyEnd page={pageCtx} />
+		<script>
+			// WP版と同じ main.js（リポジトリ直下 js/main.js）をそのまま使う
+			import "../../../js/main.js";
+		</script>
+	</body>
+</html>

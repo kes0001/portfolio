@@ -1,0 +1,57 @@
+---
+/**
+ * このサイトについて（WP版 patterns/about-site.php を EmDash版の説明に書き換えたもの）
+ */
+import { PRODUCTION_ORIGIN } from "../../lib/site";
+
+const stack = [
+	"EmDash",
+	"Astro",
+	"TypeScript",
+	"Cloudflare Workers",
+	"D1",
+	"SCSS",
+	"BEM",
+	"@layer",
+	"oklch()",
+	"Figma",
+	"Claude Code",
+];
+---
+
+<section class="p-top-section p-top-section--alt js-reveal">
+	<div class="l-container">
+		<div class="c-section-title">
+			<p class="c-section-title__en">About</p>
+			<h2 class="c-section-title__jp" id="about-site-title">このサイトについて</h2>
+		</div>
+		<div class="p-top-section__body p-top-note__inner">
+			<div class="p-top-note__body">
+				<p class="p-top-note__text">
+					本サイトは、WordPressで制作したポートフォリオ（kanzaki-web.com）と同じデザインを、Cloudflareが2026年に公開したCMS「EmDash」で組み直したものです。新しいCMSへの移行を、自分のサイトで実際に試すために作りました。
+				</p>
+				<p class="p-top-note__text">
+					デザインのもとになるSCSSは、WordPress版と同じファイルを読み込んでいます。WordPressでPHPのフィルタが担っていた処理（作品カードの組み立て、前後の作品の表示、ファーストビューのサムネイルの並びなど）は、Astroのコンポーネントとして書き直しました。
+				</p>
+				<p class="p-top-note__text">
+					作品のデータはWordPress版の公開データから取り込み、本文は「節の見出し・図版・画像の横並び」などをEmDashのブロック型として定義して、管理画面から編集できる形にしています。
+				</p>
+				<p class="p-top-note__text">
+					実装にはAI（Claude Code）を使っています。何をどう作るかの判断と、品質の最終確認は自分で行いました。お問い合わせとアクセス計測は、WordPress版にまとめています。
+				</p>
+			</div>
+			<div class="p-top-note__stack">
+				<h3 class="p-top-note__stack-title">使用技術</h3>
+				<div class="p-top-note__stack-list">
+					{stack.map((tag) => <p class="c-tag">{tag}</p>)}
+				</div>
+				<p class="p-top-note__source">
+					<a class="c-button c-button--secondary" href={PRODUCTION_ORIGIN} target="_blank" rel="noopener"
+						><svg class="c-icon" aria-hidden="true"><use href="/images/icons.svg#arrow-up-right-from-square"></use></svg
+						>WordPress版を見る</a
+					>
+				</p>
+			</div>
+		</div>
+	</div>
+</section>

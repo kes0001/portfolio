@@ -1,0 +1,3628 @@
+{
+	"$schema": "https://emdashcms.com/seed.schema.json",
+	"version": "1",
+	"meta": {
+		"name": "KANZAKI Portfolio（EmDash版）",
+		"description": "kanzaki-web.com（WordPress版）と同じデザインを EmDash で組み直したもの",
+		"author": "KANZAKI"
+	},
+	"settings": {
+		"title": "KANZAKI Portfolio",
+		"tagline": "Webデザイナー兼コーダー 神﨑のポートフォリオ（EmDash版）",
+		"timezone": "Asia/Tokyo"
+	},
+	"blockTypes": [
+		{
+			"slug": "work_heading",
+			"label": "節の見出し",
+			"currentVersion": 1,
+			"versions": [
+				{
+					"version": 1,
+					"fields": [
+						{
+							"slug": "title_en",
+							"label": "英字ラベル（いまは非表示）",
+							"type": "string"
+						},
+						{
+							"slug": "title",
+							"label": "見出し",
+							"type": "string",
+							"required": true
+						}
+					]
+				}
+			]
+		},
+		{
+			"slug": "work_text",
+			"label": "本文",
+			"currentVersion": 1,
+			"versions": [
+				{
+					"version": 1,
+					"fields": [
+						{
+							"slug": "body",
+							"label": "本文",
+							"type": "portableText",
+							"required": true
+						}
+					]
+				}
+			]
+		},
+		{
+			"slug": "work_figure",
+			"label": "図版",
+			"currentVersion": 1,
+			"versions": [
+				{
+					"version": 1,
+					"fields": [
+						{
+							"slug": "image",
+							"label": "画像",
+							"type": "image",
+							"required": true
+						},
+						{
+							"slug": "caption",
+							"label": "キャプション",
+							"type": "string"
+						}
+					]
+				}
+			]
+		},
+		{
+			"slug": "work_variation",
+			"label": "バリエーション（画像の横並び）",
+			"currentVersion": 1,
+			"versions": [
+				{
+					"version": 1,
+					"fields": [
+						{
+							"slug": "label",
+							"label": "ラベル",
+							"type": "string"
+						},
+						{
+							"slug": "layout",
+							"label": "並べ方",
+							"type": "select",
+							"validation": {
+								"options": [
+									"default",
+									"pair",
+									"trio"
+								]
+							}
+						},
+						{
+							"slug": "images",
+							"label": "画像",
+							"type": "repeater",
+							"validation": {
+								"subFields": [
+									{
+										"slug": "image",
+										"label": "画像",
+										"type": "image",
+										"required": true
+									},
+									{
+										"slug": "caption",
+										"label": "キャプション",
+										"type": "string"
+									},
+									{
+										"slug": "display_width",
+										"label": "表示幅（px・空なら画像の幅）",
+										"type": "integer"
+									}
+								]
+							}
+						},
+						{
+							"slug": "text",
+							"label": "説明",
+							"type": "portableText"
+						}
+					]
+				}
+			]
+		},
+		{
+			"slug": "work_spec",
+			"label": "仕様表",
+			"currentVersion": 1,
+			"versions": [
+				{
+					"version": 1,
+					"fields": [
+						{
+							"slug": "rows",
+							"label": "行",
+							"type": "repeater",
+							"validation": {
+								"subFields": [
+									{
+										"slug": "term",
+										"label": "項目",
+										"type": "string",
+										"required": true
+									},
+									{
+										"slug": "desc",
+										"label": "内容",
+										"type": "text",
+										"required": true
+									}
+								]
+							}
+						}
+					]
+				}
+			]
+		},
+		{
+			"slug": "work_cases",
+			"label": "事例",
+			"currentVersion": 1,
+			"versions": [
+				{
+					"version": 1,
+					"fields": [
+						{
+							"slug": "items",
+							"label": "事例",
+							"type": "repeater",
+							"validation": {
+								"subFields": [
+									{
+										"slug": "label",
+										"label": "ラベル",
+										"type": "string",
+										"required": true
+									},
+									{
+										"slug": "text",
+										"label": "内容",
+										"type": "text",
+										"required": true
+									}
+								]
+							}
+						}
+					]
+				}
+			]
+		},
+		{
+			"slug": "work_gallery_item",
+			"label": "ギャラリー項目",
+			"currentVersion": 1,
+			"versions": [
+				{
+					"version": 1,
+					"fields": [
+						{
+							"slug": "image",
+							"label": "画像",
+							"type": "image",
+							"required": true
+						},
+						{
+							"slug": "title",
+							"label": "題",
+							"type": "string",
+							"required": true
+						},
+						{
+							"slug": "text",
+							"label": "説明",
+							"type": "text"
+						},
+						{
+							"slug": "link_label",
+							"label": "リンクの文言",
+							"type": "string"
+						},
+						{
+							"slug": "link_url",
+							"label": "リンク先",
+							"type": "string"
+						}
+					]
+				}
+			]
+		}
+	],
+	"collections": [
+		{
+			"slug": "works",
+			"label": "作品",
+			"labelSingular": "作品",
+			"urlPattern": "/works/{slug}",
+			"supports": [
+				"drafts",
+				"revisions",
+				"preview"
+			],
+			"fields": [
+				{
+					"slug": "title",
+					"label": "題",
+					"type": "string",
+					"required": true
+				},
+				{
+					"slug": "subtitle",
+					"label": "副題",
+					"type": "string"
+				},
+				{
+					"slug": "excerpt",
+					"label": "リード（カードと詳細の冒頭）",
+					"type": "text"
+				},
+				{
+					"slug": "featured_image",
+					"label": "サムネイル（16:10）",
+					"type": "image",
+					"required": true
+				},
+				{
+					"slug": "sort_order",
+					"label": "掲載順（小さいほど先）",
+					"type": "integer",
+					"required": true
+				},
+				{
+					"slug": "is_sub",
+					"label": "「その他の制作」に置く",
+					"type": "boolean"
+				},
+				{
+					"slug": "badge",
+					"label": "バッジ（例: 実案件）",
+					"type": "string"
+				},
+				{
+					"slug": "eyebrow",
+					"label": "詳細の上の小見出し",
+					"type": "string"
+				},
+				{
+					"slug": "role",
+					"label": "担当範囲",
+					"type": "string"
+				},
+				{
+					"slug": "tools",
+					"label": "使用ツール",
+					"type": "string"
+				},
+				{
+					"slug": "site_url",
+					"label": "公開サイトのURL",
+					"type": "string"
+				},
+				{
+					"slug": "figma_url",
+					"label": "デザインデータ（Figma）のURL",
+					"type": "string"
+				},
+				{
+					"slug": "device_frame",
+					"label": "MacBook枠を付ける（公開URLが無くても）",
+					"type": "boolean"
+				},
+				{
+					"slug": "no_device_frame",
+					"label": "MacBook枠を付けない",
+					"type": "boolean"
+				},
+				{
+					"slug": "body",
+					"label": "本文",
+					"type": "blocks",
+					"validation": {
+						"allowedTypes": [
+							"work_heading",
+							"work_text",
+							"work_figure",
+							"work_variation",
+							"work_spec",
+							"work_cases",
+							"work_gallery_item"
+						]
+					}
+				}
+			]
+		}
+	],
+	"taxonomies": [
+		{
+			"name": "category",
+			"label": "カテゴリー",
+			"labelSingular": "カテゴリー",
+			"hierarchical": true,
+			"collections": [
+				"works"
+			],
+			"terms": [
+				{
+					"slug": "design",
+					"label": "デザイン"
+				},
+				{
+					"slug": "coding",
+					"label": "コーディング"
+				}
+			]
+		}
+	],
+	"content": {
+		"works": [
+			{
+				"id": "work-hogushi",
+				"slug": "hogushi",
+				"status": "published",
+				"data": {
+					"title": "ほぐしの森",
+					"subtitle": "リラクゼーションサロンLP",
+					"excerpt": "リラクゼーションサロン「ほぐしの森」のランディングページデザインを担当した実案件。デザイン（Figma）を担当し、コーダーへの実装受け渡しまで行いました。",
+					"featured_image": {
+						"$media": {
+							"url": "https://kanzaki-web.com/wp-content/uploads/2026/07/work-hogushi.webp",
+							"alt": "ほぐしの森 ランディングページのファーストビュー",
+							"filename": "work-hogushi.webp"
+						}
+					},
+					"sort_order": 1,
+					"is_sub": false,
+					"badge": "実案件",
+					"eyebrow": "Works — LP Design（実案件）",
+					"role": "デザイン（Figma）",
+					"tools": "Figma / Photoshop",
+					"site_url": "https://hogushi.salon/",
+					"figma_url": "https://www.figma.com/design/wQvNRqgrGunQmUG66Ilt6K/%E3%81%BB%E3%81%90%E3%81%97%E3%81%AE%E6%A3%AE%E6%9C%80%E6%96%B0?node-id=224-15748",
+					"device_frame": false,
+					"no_device_frame": false,
+					"body": [
+						{
+							"_version": 1,
+							"_key": "hogushi-k0",
+							"_type": "work_heading",
+							"title_en": "Purpose",
+							"title": "制作の目的"
+						},
+						{
+							"_type": "work_text",
+							"_version": 1,
+							"_key": "hogushi-k3",
+							"body": [
+								{
+									"_type": "block",
+									"_key": "k2",
+									"style": "normal",
+									"markDefs": [],
+									"children": [
+										{
+											"_type": "span",
+											"_key": "k1",
+											"text": "リラクゼーションサロンの集客を担うランディングページとして、初めて訪れる人に「ここなら通ってみたい」と感じてもらうことを目的に制作しました。サロンならではの落ち着きと安心感を第一に、施術の魅力と来店のしやすさが自然に伝わるデザインを目指しています。",
+											"marks": []
+										}
+									]
+								},
+								{
+									"_type": "block",
+									"_key": "k5",
+									"style": "normal",
+									"markDefs": [],
+									"children": [
+										{
+											"_type": "span",
+											"_key": "k4",
+											"text": "本案件での担当はデザイン（Figma）。実装は別のコーダーが行うため、デザインの意図を正確に再現してもらえるよう、見た目だけでなく「実装しやすいデータ」までを成果物として意識しました。",
+											"marks": []
+										}
+									]
+								}
+							]
+						},
+						{
+							"_version": 1,
+							"_key": "hogushi-k6",
+							"_type": "work_heading",
+							"title_en": "Design",
+							"title": "デザインの工夫"
+						},
+						{
+							"_type": "work_text",
+							"_version": 1,
+							"_key": "hogushi-k9",
+							"body": [
+								{
+									"_type": "block",
+									"_key": "k8",
+									"style": "normal",
+									"markDefs": [],
+									"children": [
+										{
+											"_type": "span",
+											"_key": "k7",
+											"text": "ファーストビューでサロンの世界観と「何をしてくれる場所か」が一目で伝わるよう、ビジュアルとキャッチコピーのバランスを調整。やわらかな配色と余白を活かした落ち着いたトーンで、リラックスできる印象に仕上げました。",
+											"marks": []
+										}
+									]
+								}
+							]
+						},
+						{
+							"_version": 1,
+							"_key": "hogushi-ka",
+							"_type": "work_figure",
+							"image": {
+								"$media": {
+									"url": "https://kanzaki-web.com/wp-content/uploads/2026/10/work-hogushi-devices.webp",
+									"alt": "ほぐしの森LPのファーストビュー。PCとスマートフォンの表示を並べたもの",
+									"filename": "work-hogushi-devices.webp"
+								}
+							},
+							"caption": "ファーストビュー（PC／SP）。世界観のビジュアルと「何をしてくれる場所か」を一画面で"
+						},
+						{
+							"_type": "work_text",
+							"_version": 1,
+							"_key": "hogushi-kd",
+							"body": [
+								{
+									"_type": "block",
+									"_key": "kc",
+									"style": "normal",
+									"markDefs": [],
+									"children": [
+										{
+											"_type": "span",
+											"_key": "kb",
+											"text": "施術メニュー・料金・アクセス・予約導線といった「来店前に知りたい情報」を優先度に沿って整理し、迷わず予約までたどり着ける構成に。スマートフォンでの閲覧を主軸に、タップしやすいボタンサイズや可読性にも配慮しています。",
+											"marks": []
+										}
+									]
+								}
+							]
+						},
+						{
+							"_version": 1,
+							"_key": "hogushi-ke",
+							"_type": "work_figure",
+							"image": {
+								"$media": {
+									"url": "https://kanzaki-web.com/wp-content/uploads/2026/10/work-hogushi-menu.webp",
+									"alt": "メニューの節。4つの施術メニューを写真と料金つきのカードで並べ、下に追加オプション",
+									"filename": "work-hogushi-menu.webp"
+								}
+							},
+							"caption": "メニューと料金。来店前に知りたい情報を写真つきで整理"
+						},
+						{
+							"_version": 1,
+							"_key": "hogushi-kf",
+							"_type": "work_heading",
+							"title_en": "Handoff",
+							"title": "実装受け渡しの工夫"
+						},
+						{
+							"_type": "work_text",
+							"_version": 1,
+							"_key": "hogushi-ki",
+							"body": [
+								{
+									"_type": "block",
+									"_key": "kh",
+									"style": "normal",
+									"markDefs": [],
+									"children": [
+										{
+											"_type": "span",
+											"_key": "kg",
+											"text": "この案件で最も意識したのは、コーダーが迷わず実装できるデザインデータの設計です。Figmaのauto-layoutをベースに要素を組み、余白やサイズの数値に一貫性を持たせることで、レスポンシブ時の挙動や間隔が予測しやすい構造にしました。",
+											"marks": []
+										}
+									]
+								}
+							]
+						},
+						{
+							"_version": 1,
+							"_key": "hogushi-kj",
+							"_type": "work_figure",
+							"image": {
+								"$media": {
+									"url": "https://kanzaki-web.com/wp-content/uploads/2026/10/work-hogushi-figma-stepcard.webp",
+									"alt": "来店ステップのカードコンポーネント。auto-layoutの余白（左右と下32・見出し行のgap 8）をピンクで重ねたもの",
+									"filename": "work-hogushi-figma-stepcard.webp"
+								}
+							},
+							"caption": "step-card の auto-layout。余白の数値をそろえ、レスポンシブ時の挙動を予測しやすくした"
+						},
+						{
+							"_type": "work_text",
+							"_version": 1,
+							"_key": "hogushi-km",
+							"body": [
+								{
+									"_type": "block",
+									"_key": "kl",
+									"style": "normal",
+									"markDefs": [],
+									"children": [
+										{
+											"_type": "span",
+											"_key": "kk",
+											"text": "繰り返し使うパーツはコンポーネント化し、命名規則を整理。デザインと実装のあいだで情報が欠落したり解釈がぶれたりしないよう、受け渡しを前提とした作り込みを行うことで、実装後の表示崩れや手戻りを抑えることを狙いました。",
+											"marks": []
+										}
+									]
+								}
+							]
+						},
+						{
+							"_version": 1,
+							"_key": "hogushi-kn",
+							"_type": "work_figure",
+							"image": {
+								"$media": {
+									"url": "https://kanzaki-web.com/wp-content/uploads/2026/10/work-hogushi-figma-board.webp",
+									"alt": "Figmaのコンポーネント置き場。施術カード・ステップ・口コミ・FAQ・店舗情報などのパーツを並べたもの",
+									"filename": "work-hogushi-figma-board.webp"
+								}
+							},
+							"caption": "Figma のコンポーネント。繰り返し使うパーツを部品化して命名した"
+						},
+						{
+							"_version": 1,
+							"_key": "hogushi-ko",
+							"_type": "work_heading",
+							"title_en": "",
+							"title": "店舗の印刷物"
+						},
+						{
+							"_type": "work_text",
+							"_version": 1,
+							"_key": "hogushi-kr",
+							"body": [
+								{
+									"_type": "block",
+									"_key": "kq",
+									"style": "normal",
+									"markDefs": [],
+									"children": [
+										{
+											"_type": "span",
+											"_key": "kp",
+											"text": "Webサイトに続けて、高田馬場店で使うA4チラシとショップカードも担当しました。デザインから入稿データの作成まで一人で行っています。",
+											"marks": []
+										}
+									]
+								},
+								{
+									"_type": "block",
+									"_key": "kt",
+									"style": "normal",
+									"markDefs": [],
+									"children": [
+										{
+											"_type": "span",
+											"_key": "ks",
+											"text": "チラシは置く場所に合わせて3種類を作り分けました。設置用の2種は、店名・価格・3つのメニューという骨組みを共通にし、価格の見せ方と下段の情報を入れ替えています。日本語と英語を併記しました。店頭用は読む時間が短いので、悩み・価格・場所の3点に絞り、価格は赤で目立たせています。",
+											"marks": []
+										}
+									]
+								}
+							]
+						},
+						{
+							"_type": "work_variation",
+							"_version": 1,
+							"_key": "hogushi-ku",
+							"label": "",
+							"layout": "trio",
+							"images": [
+								{
+									"image": {
+										"$media": {
+											"url": "https://kanzaki-web.com/wp-content/uploads/2026/01/work-hogushi-flyer-hotel.webp",
+											"alt": "ほぐしの森 高田馬場店の設置用A4チラシA。「高田馬場で見つける癒しのひととき」の見出しに英語を添え、価格をいちばん大きく見せたもの",
+											"filename": "work-hogushi-flyer-hotel.webp"
+										}
+									},
+									"caption": "設置用A。価格をいちばん大きく",
+									"display_width": 1000
+								},
+								{
+									"image": {
+										"$media": {
+											"url": "https://kanzaki-web.com/wp-content/uploads/2026/01/work-hogushi-flyer-hotel-b.webp",
+											"alt": "ほぐしの森 高田馬場店の設置用A4チラシB。月曜の早朝営業の帯と、予約用の二次元コードを加えたもの",
+											"filename": "work-hogushi-flyer-hotel-b.webp"
+										}
+									},
+									"caption": "設置用B。早朝営業と予約用QRを追加",
+									"display_width": 1000
+								},
+								{
+									"image": {
+										"$media": {
+											"url": "https://kanzaki-web.com/wp-content/uploads/2026/01/work-hogushi-flyer-store.webp",
+											"alt": "ほぐしの森 高田馬場店の店頭用A4チラシ。「肩 腰 足の疲れ 今日ほぐしませんか？」の見出しと、赤い大きな文字の60分3,980円",
+											"filename": "work-hogushi-flyer-store.webp"
+										}
+									},
+									"caption": "店頭用。2階にあることと、予約なしで入れることを大きく",
+									"display_width": 1000
+								}
+							],
+							"text": []
+						},
+						{
+							"_type": "work_variation",
+							"_version": 1,
+							"_key": "hogushi-kv",
+							"label": "",
+							"layout": "default",
+							"images": [
+								{
+									"image": {
+										"$media": {
+											"url": "https://kanzaki-web.com/wp-content/uploads/2026/01/work-hogushi-shopcard.webp",
+											"alt": "ほぐしの森 高田馬場店のショップカード。設置用チラシと同じ配色で、メニュー3つと予約用の二次元コードを載せたもの",
+											"filename": "work-hogushi-shopcard.webp"
+										}
+									},
+									"caption": "ショップカード（名刺サイズ）。チラシの要素を絞った",
+									"display_width": 520
+								}
+							],
+							"text": []
+						}
+					]
+				},
+				"taxonomies": {
+					"category": [
+						"design"
+					]
+				}
+			},
+			{
+				"id": "work-tsukenjima-matsuri",
+				"slug": "tsukenjima-matsuri",
+				"status": "published",
+				"data": {
+					"title": "津堅島まつり",
+					"subtitle": "イベント告知LP",
+					"excerpt": "沖縄県うるま市・津堅島で初めて開かれる花火のまつり「第1回つけん島まつり」の告知LP。津堅ハーリーと同じドメインを引き継ぎ、企画・デザイン・実装から計測設定まで一人で担当しました。",
+					"featured_image": {
+						"$media": {
+							"url": "https://kanzaki-web.com/wp-content/uploads/2026/11/work-tsukenjima-matsuri.webp",
+							"alt": "第1回つけん島まつりの告知LPのファーストビュー。夜の海を背景に「津堅島で、はじめての花火」のキャッチと開催日",
+							"filename": "work-tsukenjima-matsuri.webp"
+						}
+					},
+					"sort_order": 2,
+					"is_sub": false,
+					"badge": "実案件",
+					"eyebrow": "Works — Landing Page（実案件）",
+					"role": "企画・デザイン・実装・計測設定",
+					"tools": "Claude Code / Vite / HTML / SCSS / JavaScript",
+					"site_url": "https://tsuken-navi.com/",
+					"figma_url": "",
+					"device_frame": false,
+					"no_device_frame": false,
+					"body": [
+						{
+							"_version": 1,
+							"_key": "tsukenjima-matsuri-kw",
+							"_type": "work_heading",
+							"title_en": "Purpose",
+							"title": "制作の目的"
+						},
+						{
+							"_type": "work_text",
+							"_version": 1,
+							"_key": "tsukenjima-matsuri-kz",
+							"body": [
+								{
+									"_type": "block",
+									"_key": "ky",
+									"style": "normal",
+									"markDefs": [],
+									"children": [
+										{
+											"_type": "span",
+											"_key": "kx",
+											"text": "2026年11月7日、津堅島で初めて花火が上がる「第1回つけん島まつり」の告知LPです。島へは船でしか渡れず、便数も島内の宿も限られるため、来場を増やすだけでなく、来場者数を事前に把握することが主催側の課題でした。",
+											"marks": []
+										}
+									]
+								},
+								{
+									"_type": "block",
+									"_key": "k11",
+									"style": "normal",
+									"markDefs": [],
+									"children": [
+										{
+											"_type": "span",
+											"_key": "k10",
+											"text": "構成は類似イベントサイトの分析から出発しています。離島の祭りや花火大会など18件を調べ、うち8件を深掘りした結果、沖縄の離島の祭りはほとんど独自サイトを持たず、来場者に事前申込を求める例は1件もないと分かりました。",
+											"marks": []
+										}
+									]
+								}
+							]
+						},
+						{
+							"_version": 1,
+							"_key": "tsukenjima-matsuri-k12",
+							"_type": "work_figure",
+							"image": {
+								"$media": {
+									"url": "https://kanzaki-web.com/wp-content/uploads/2026/11/work-tsukenjima-matsuri-entry.webp",
+									"alt": "参加申し込みの節。申し込みが必要な理由を2点に絞って番号で示し、申し込みフォームへのボタンを置いたもの",
+									"filename": "work-tsukenjima-matsuri-entry.webp"
+								}
+							},
+							"caption": "参加申し込み。「お願い」ではなく、理由を添えた参加の表明として見せる"
+						},
+						{
+							"_version": 1,
+							"_key": "tsukenjima-matsuri-k13",
+							"_type": "work_heading",
+							"title_en": "Design",
+							"title": "デザインの工夫"
+						},
+						{
+							"_type": "work_text",
+							"_version": 1,
+							"_key": "tsukenjima-matsuri-k16",
+							"body": [
+								{
+									"_type": "block",
+									"_key": "k15",
+									"style": "normal",
+									"markDefs": [],
+									"children": [
+										{
+											"_type": "span",
+											"_key": "k14",
+											"text": "キャッチは「津堅島で、はじめての花火」。他の島には言えない“初めて”という事実を12字で言い切り、「津堅島 花火」という検索語もそのまま入れています。夜の海の静けさは写真とサブコピーに任せ、文字は最小限にしました。",
+											"marks": []
+										}
+									]
+								},
+								{
+									"_type": "block",
+									"_key": "k18",
+									"style": "normal",
+									"markDefs": [],
+									"children": [
+										{
+											"_type": "span",
+											"_key": "k17",
+											"text": "事前申込は「お願い」ではなく、船の運航と島の宿の事情を正直に説明したうえでの参加の表明として見せています。理由を2点に絞って番号で示し、申し込まなくても参加できることも併記しました。",
+											"marks": []
+										}
+									]
+								}
+							]
+						},
+						{
+							"_version": 1,
+							"_key": "tsukenjima-matsuri-k19",
+							"_type": "work_figure",
+							"image": {
+								"$media": {
+									"url": "https://kanzaki-web.com/wp-content/uploads/2026/11/work-tsukenjima-matsuri-access.webp",
+									"alt": "アクセスの節。那覇方面から会場までの3ステップと、行き・帰りの船の時刻表。帰りの最終便17:30を赤で強調",
+									"filename": "work-tsukenjima-matsuri-access.webp"
+								}
+							},
+							"caption": "アクセス。帰りの最終便を時刻表の中で強調し、宿泊や欠航時の注意はその直後にまとめた"
+						},
+						{
+							"_type": "work_text",
+							"_version": 1,
+							"_key": "tsukenjima-matsuri-k1c",
+							"body": [
+								{
+									"_type": "block",
+									"_key": "k1b",
+									"style": "normal",
+									"markDefs": [],
+									"children": [
+										{
+											"_type": "span",
+											"_key": "k1a",
+											"text": "アクセスは那覇方面から会場までを3ステップで示し、帰りの最終便（17:30）を時刻表の中で色を変えて強調。他のサイトではFAQの奥にあることが多い宿泊や欠航時の注意を、アクセスの直後に「ご来場の前に」としてまとめました。",
+											"marks": []
+										}
+									]
+								}
+							]
+						},
+						{
+							"_version": 1,
+							"_key": "tsukenjima-matsuri-k1d",
+							"_type": "work_heading",
+							"title_en": "",
+							"title": "開催の結果"
+						},
+						{
+							"_type": "work_text",
+							"_version": 1,
+							"_key": "tsukenjima-matsuri-k1g",
+							"body": [
+								{
+									"_type": "block",
+									"_key": "k1f",
+									"style": "normal",
+									"markDefs": [],
+									"children": [
+										{
+											"_type": "span",
+											"_key": "k1e",
+											"text": "まつり当日は、約1,000人が参加しました。船でしか渡れない島で、初めて開かれた花火のまつりです。",
+											"marks": []
+										}
+									]
+								}
+							]
+						}
+					]
+				},
+				"taxonomies": {
+					"category": [
+						"coding",
+						"design"
+					]
+				}
+			},
+			{
+				"id": "work-tsuken-haari",
+				"slug": "tsuken-haari",
+				"status": "published",
+				"data": {
+					"title": "津堅ハーリー",
+					"subtitle": "イベント公式サイト",
+					"excerpt": "沖縄県うるま市・津堅島の伝統行事「津堅ハーリー」の公式サイト。独自の情報発信の場がなかった島の海神祭に、企画・デザイン・実装からアクセス計測までを一人で一貫して担当しました。",
+					"featured_image": {
+						"$media": {
+							"url": "https://kanzaki-web.com/wp-content/uploads/2026/07/work-tsuken-haari.webp",
+							"alt": "津堅ハーリー公式サイトのファーストビュー",
+							"filename": "work-tsuken-haari.webp"
+						}
+					},
+					"sort_order": 3,
+					"is_sub": false,
+					"badge": "実案件",
+					"eyebrow": "Works — Event Site（実案件）",
+					"role": "企画・デザイン・実装・計測設定",
+					"tools": "Claude Code / HTML / SCSS / JavaScript",
+					"site_url": "https://kanzaki-web.com/demo/tsuken-haari/",
+					"figma_url": "",
+					"device_frame": false,
+					"no_device_frame": false,
+					"body": [
+						{
+							"_version": 1,
+							"_key": "tsuken-haari-k1h",
+							"_type": "work_heading",
+							"title_en": "Purpose",
+							"title": "制作の目的"
+						},
+						{
+							"_type": "work_text",
+							"_version": 1,
+							"_key": "tsuken-haari-k1k",
+							"body": [
+								{
+									"_type": "block",
+									"_key": "k1j",
+									"style": "normal",
+									"markDefs": [],
+									"children": [
+										{
+											"_type": "span",
+											"_key": "k1i",
+											"text": "津堅ハーリーは、津堅島で毎年開催される伝統の爬竜船競漕（ハーリー）です。歴史ある行事にもかかわらず独自のWebサイトが存在せず、日程やアクセスを調べる手段が限られていました。そこで「当日の告知・集客」「観光案内」「地域ブランディング」の3つを目的に、公式サイトをゼロから企画・制作しました。",
+											"marks": []
+										}
+									]
+								},
+								{
+									"_type": "block",
+									"_key": "k1m",
+									"style": "normal",
+									"markDefs": [],
+									"children": [
+										{
+											"_type": "span",
+											"_key": "k1l",
+											"text": "構成は競合分析とペルソナ設計から出発しています。県内のハーリー・祭礼サイトを調査し、来場を決める鍵が「日程の確認」と「フェリーでのアクセス」だと整理。ファーストビューに開催日とカウントダウンを置き、開催情報からアクセス（フェリー案内）まで迷わず辿り着ける一本道の構成にしました。",
+											"marks": []
+										}
+									]
+								}
+							]
+						},
+						{
+							"_version": 1,
+							"_key": "tsuken-haari-k1n",
+							"_type": "work_figure",
+							"image": {
+								"$media": {
+									"url": "https://kanzaki-web.com/wp-content/uploads/2026/10/work-tsuken-haari-devices.webp",
+									"alt": "津堅ハーリー公式サイトのファーストビュー。PCとスマートフォンの表示を並べたもの",
+									"filename": "work-tsuken-haari-devices.webp"
+								}
+							},
+							"caption": "ファーストビュー（PC／SP）。開催日と「今年の開催を見る」を最初の画面に置いた"
+						},
+						{
+							"_version": 1,
+							"_key": "tsuken-haari-k1o",
+							"_type": "work_figure",
+							"image": {
+								"$media": {
+									"url": "https://kanzaki-web.com/wp-content/uploads/2026/10/work-tsuken-haari-access.webp",
+									"alt": "アクセスの節。平敷屋港からフェリー、津堅港までを縦の線でつないだ案内と、運航情報の表",
+									"filename": "work-tsuken-haari-access.webp"
+								}
+							},
+							"caption": "アクセス。港 → フェリー → 島の順に一本の線でたどれる"
+						},
+						{
+							"_type": "work_text",
+							"_version": 1,
+							"_key": "tsuken-haari-k1r",
+							"body": [
+								{
+									"_type": "block",
+									"_key": "k1q",
+									"style": "normal",
+									"markDefs": [],
+									"children": [
+										{
+											"_type": "span",
+											"_key": "k1p",
+											"text": "※公開サイトは、ドメインを引き継いだ「津堅島まつり」に切り替わったため、2026年7月の公開時の版を保存して掲載しています。",
+											"marks": []
+										}
+									]
+								}
+							]
+						},
+						{
+							"_version": 1,
+							"_key": "tsuken-haari-k1s",
+							"_type": "work_heading",
+							"title_en": "Design",
+							"title": "デザインの工夫"
+						},
+						{
+							"_type": "work_text",
+							"_version": 1,
+							"_key": "tsuken-haari-k1v",
+							"body": [
+								{
+									"_type": "block",
+									"_key": "k1u",
+									"style": "normal",
+									"markDefs": [],
+									"children": [
+										{
+											"_type": "span",
+											"_key": "k1t",
+											"text": "主役は実際のレース写真です。ファーストビューは水しぶきの上がる接近ショットを全面に敷き、SVGマスクの波形がネイビーのカバーを切り開いて写真が現れるリビール演出を実装しました。見出しは明朝体、本文はゴシック体の二声構造で、伝統行事の格調と情報サイトとしての読みやすさを両立させています。",
+											"marks": []
+										}
+									]
+								}
+							]
+						},
+						{
+							"_version": 1,
+							"_key": "tsuken-haari-k1w",
+							"_type": "work_figure",
+							"image": {
+								"$media": {
+									"url": "https://kanzaki-web.com/wp-content/uploads/2026/10/work-tsuken-haari-about.webp",
+									"alt": "Aboutの節。明朝体の大見出しとゴシック体の本文、白フチの写真",
+									"filename": "work-tsuken-haari-about.webp"
+								}
+							},
+							"caption": "見出しは明朝体、本文はゴシック体の二声構造"
+						},
+						{
+							"_type": "work_text",
+							"_version": 1,
+							"_key": "tsuken-haari-k1z",
+							"body": [
+								{
+									"_type": "block",
+									"_key": "k1y",
+									"style": "normal",
+									"markDefs": [],
+									"children": [
+										{
+											"_type": "span",
+											"_key": "k1x",
+											"text": "配色は海と船に由来するネイビーを基調に、祭りの熱を感じさせるコーラルをアクセントとして設計。ギャラリーは白フチカードが左右互い違いに流れる無限横スクロールにし、写真の持つ勢いをそのまま体験できるようにしました。これらの演出はすべてprefers-reduced-motion（動きを減らす設定）に対応しています。",
+											"marks": []
+										}
+									]
+								}
+							]
+						},
+						{
+							"_version": 1,
+							"_key": "tsuken-haari-k20",
+							"_type": "work_figure",
+							"image": {
+								"$media": {
+									"url": "https://kanzaki-web.com/wp-content/uploads/2026/10/work-tsuken-haari-gallery.webp",
+									"alt": "ギャラリーの節。白フチの写真カードが2段で並ぶ",
+									"filename": "work-tsuken-haari-gallery.webp"
+								}
+							},
+							"caption": "ギャラリー。白フチのカードが左右互い違いに流れる（動きを減らす設定では静止）"
+						},
+						{
+							"_version": 1,
+							"_key": "tsuken-haari-k21",
+							"_type": "work_heading",
+							"title_en": "Performance",
+							"title": "実装とパフォーマンス"
+						},
+						{
+							"_type": "work_text",
+							"_version": 1,
+							"_key": "tsuken-haari-k24",
+							"body": [
+								{
+									"_type": "block",
+									"_key": "k23",
+									"style": "normal",
+									"markDefs": [],
+									"children": [
+										{
+											"_type": "span",
+											"_key": "k22",
+											"text": "アニメーションはtransformとopacityのみで実装し、GPU合成で軽さを担保。フォントはGoogle Fontsを読み込まず、woff2をサイトと同じサーバーから自前配信する構成に切り替え、さらに大きなフォントCSSは事前圧縮して配信することで、スマートフォンでの初回表示を大幅に改善しました。",
+											"marks": []
+										}
+									]
+								},
+								{
+									"_type": "block",
+									"_key": "k26",
+									"style": "normal",
+									"markDefs": [],
+									"children": [
+										{
+											"_type": "span",
+											"_key": "k25",
+											"text": "公開後はGA4とSearch Consoleを設定し、サイトマップ送信・OGP検証までをチェックリスト化して運用しています。画像のWebP変換やビルドもスクリプト化し、静的サイトならではの表示の速さと更新のしやすさを両立させた、小さなイベントサイトに見合った構成です。",
+											"marks": []
+										}
+									]
+								}
+							]
+						},
+						{
+							"_version": 1,
+							"_key": "tsuken-haari-k27",
+							"_type": "work_heading",
+							"title_en": "AI Workflow",
+							"title": "AIとの協働プロセス"
+						},
+						{
+							"_type": "work_text",
+							"_version": 1,
+							"_key": "tsuken-haari-k2a",
+							"body": [
+								{
+									"_type": "block",
+									"_key": "k29",
+									"style": "normal",
+									"markDefs": [],
+									"children": [
+										{
+											"_type": "span",
+											"_key": "k28",
+											"text": "競合分析・構成案・原稿の下書きからコーディング、パフォーマンス改善の検証まで、各工程でAIを活用しています。一方で、開催日や船便といった事実情報の裏取り、掲載可否の判断、写真の選定とトーンの決定は人間の仕事として明確に分け、公式サイトに求められる正確さを担保しました。",
+											"marks": []
+										}
+									]
+								},
+								{
+									"_type": "block",
+									"_key": "k2c",
+									"style": "normal",
+									"markDefs": [],
+									"children": [
+										{
+											"_type": "span",
+											"_key": "k2b",
+											"text": "その結果、企画から公開・運用設計までを一人で完結させています。「AIは選択肢と速度を、人は判断と一貫性を」という分業は、同じくAI協働で制作した株式会社ライトディレクションのサイトで得た知見を実案件で発展させたものです。",
+											"marks": []
+										}
+									]
+								}
+							]
+						}
+					]
+				},
+				"taxonomies": {
+					"category": [
+						"coding",
+						"design"
+					]
+				}
+			},
+			{
+				"id": "work-right-direction",
+				"slug": "right-direction",
+				"status": "published",
+				"data": {
+					"title": "株式会社ライトディレクション",
+					"subtitle": "コーポレートサイト",
+					"excerpt": "東京・江東区のWeb制作・システム開発会社「株式会社ライトディレクション」のコーポレートサイト。「AIをどこまで実務の制作に使えるか」を検証する依頼案件として、構成からデザイン・実装・公開までを一貫して担当しました。",
+					"featured_image": {
+						"$media": {
+							"url": "https://kanzaki-web.com/wp-content/uploads/2026/07/work-right-direction-1.webp",
+							"alt": "株式会社ライトディレクション コーポレートサイトのファーストビュー",
+							"filename": "work-right-direction-1.webp"
+						}
+					},
+					"sort_order": 4,
+					"is_sub": false,
+					"badge": "実案件",
+					"eyebrow": "Works — Corporate Site（実案件）",
+					"role": "デザイン・コーディング・ディレクション",
+					"tools": "Claude Code / HTML / SCSS / JavaScript / Photoshop / Illustrator",
+					"site_url": "https://r-d.jp/",
+					"figma_url": "",
+					"device_frame": false,
+					"no_device_frame": false,
+					"body": [
+						{
+							"_version": 1,
+							"_key": "right-direction-k2d",
+							"_type": "work_heading",
+							"title_en": "Purpose",
+							"title": "制作の目的"
+						},
+						{
+							"_type": "work_text",
+							"_version": 1,
+							"_key": "right-direction-k2g",
+							"body": [
+								{
+									"_type": "block",
+									"_key": "k2f",
+									"style": "normal",
+									"markDefs": [],
+									"children": [
+										{
+											"_type": "span",
+											"_key": "k2e",
+											"text": "広告・Web・システム・経理決済までを「ひとつの窓口」で支える——その事業価値を、初めて訪れる経営者にまっすぐ伝えることを目的に制作しました。コーポレートカラーの紺と金を軸に、キャッチコピー「進むべき道を、示す。」が体現する誠実さと推進力が同居するトーンを設計しています。",
+											"marks": []
+										}
+									]
+								}
+							]
+						},
+						{
+							"_version": 1,
+							"_key": "right-direction-k2h",
+							"_type": "work_figure",
+							"image": {
+								"$media": {
+									"url": "https://kanzaki-web.com/wp-content/uploads/2026/10/work-right-direction-strength.webp",
+									"alt": "強みの節。広告・Web・EC・経理・決済の5つが「窓口」ひとつにつながる図と、3つの強み",
+									"filename": "work-right-direction-strength.webp"
+								}
+							},
+							"caption": "「窓口がひとつだから」の節。事業の価値を図で一目にした"
+						},
+						{
+							"_type": "work_text",
+							"_version": 1,
+							"_key": "right-direction-k2k",
+							"body": [
+								{
+									"_type": "block",
+									"_key": "k2j",
+									"style": "normal",
+									"markDefs": [],
+									"children": [
+										{
+											"_type": "span",
+											"_key": "k2i",
+											"text": "本案件は同時に、「AIをどこまで実務の制作に使えるか」を会社から依頼されて検証するプロジェクトでもあります。品質を落とさずにどの工程をAIへ任せられるかを見極めながら、構成・デザイン・実装・原稿・画像素材までを一貫して進行しました。",
+											"marks": []
+										}
+									]
+								}
+							]
+						},
+						{
+							"_version": 1,
+							"_key": "right-direction-k2l",
+							"_type": "work_heading",
+							"title_en": "AI Workflow",
+							"title": "AIとの協働プロセス"
+						},
+						{
+							"_type": "work_text",
+							"_version": 1,
+							"_key": "right-direction-k2o",
+							"body": [
+								{
+									"_type": "block",
+									"_key": "k2n",
+									"style": "normal",
+									"markDefs": [],
+									"children": [
+										{
+											"_type": "span",
+											"_key": "k2m",
+											"text": "デザイン案の生成と比較検討、HTML・SCSS・JavaScriptのコーディング、原稿やコピーの下書き、写真・画像素材の用意まで、各工程でAIを活用。人間は要件の整理とディレクション、案の選定・調整、品質の最終判断に集中する分業体制で、少人数・短期間での公開を実現しました。",
+											"marks": []
+										}
+									]
+								},
+								{
+									"_type": "block",
+									"_key": "k2q",
+									"style": "normal",
+									"markDefs": [],
+									"children": [
+										{
+											"_type": "span",
+											"_key": "k2p",
+											"text": "検証を通じて明確になったのは「AIは選択肢と速度を、人は判断と一貫性を」という役割分担です。生成された案をそのまま使うのではなく、ブランドトーンに沿って取捨選択し整える編集の目が仕上がりを決める——この知見は、以降の制作フロー全体に還元しています。",
+											"marks": []
+										}
+									]
+								}
+							]
+						},
+						{
+							"_version": 1,
+							"_key": "right-direction-k2r",
+							"_type": "work_heading",
+							"title_en": "Design",
+							"title": "デザインの工夫"
+						},
+						{
+							"_type": "work_text",
+							"_version": 1,
+							"_key": "right-direction-k2u",
+							"body": [
+								{
+									"_type": "block",
+									"_key": "k2t",
+									"style": "normal",
+									"markDefs": [],
+									"children": [
+										{
+											"_type": "span",
+											"_key": "k2s",
+											"text": "ファーストビューは有機的なブロブ形状で写真をマスクし、大きなキャッチコピーと組み合わせる構成に。堅くなりがちなBtoBのコーポレートサイトに、動きと親しみやすさを持たせました。",
+											"marks": []
+										}
+									]
+								}
+							]
+						},
+						{
+							"_version": 1,
+							"_key": "right-direction-k2v",
+							"_type": "work_figure",
+							"image": {
+								"$media": {
+									"url": "https://kanzaki-web.com/wp-content/uploads/2026/10/work-right-direction-devices.webp",
+									"alt": "ライトディレクションのファーストビュー。PCとスマートフォンの表示を並べたもの",
+									"filename": "work-right-direction-devices.webp"
+								}
+							},
+							"caption": "ファーストビュー（PC／SP）。ブロブ形状のマスクで写真を切り抜き、大きなコピーと組み合わせた"
+						},
+						{
+							"_type": "work_text",
+							"_version": 1,
+							"_key": "right-direction-k2y",
+							"body": [
+								{
+									"_type": "block",
+									"_key": "k2x",
+									"style": "normal",
+									"markDefs": [],
+									"children": [
+										{
+											"_type": "span",
+											"_key": "k2w",
+											"text": "スクロールに応じて立ち上がるテキストなどの演出を加えつつ、prefers-reduced-motion（動きを減らす設定）にも対応。リッチな演出とアクセシビリティを両立させています。",
+											"marks": []
+										}
+									]
+								}
+							]
+						},
+						{
+							"_version": 1,
+							"_key": "right-direction-k2z",
+							"_type": "work_heading",
+							"title_en": "",
+							"title": "お客様の反応"
+						},
+						{
+							"_type": "work_text",
+							"_version": 1,
+							"_key": "right-direction-k32",
+							"body": [
+								{
+									"_type": "block",
+									"_key": "k31",
+									"style": "normal",
+									"markDefs": [],
+									"children": [
+										{
+											"_type": "span",
+											"_key": "k30",
+											"text": "納品後、ご依頼いただいた社長や社員の方から「こんな短時間でこのクオリティのものを作れるのはすごい」という言葉をいただきました。",
+											"marks": []
+										}
+									]
+								}
+							]
+						}
+					]
+				},
+				"taxonomies": {
+					"category": [
+						"coding",
+						"design"
+					]
+				}
+			},
+			{
+				"id": "work-sea-crews",
+				"slug": "sea-crews",
+				"status": "published",
+				"data": {
+					"title": "津堅島シークルーズ",
+					"subtitle": "マリンアクティビティLP",
+					"excerpt": "沖縄・津堅島のマリンアクティビティ「津堅島シークルーズ」のランディングページ。デザインとディレクション、原稿・写真素材の用意までを担当し、実装はコーダーへ受け渡す体制で制作しました。",
+					"featured_image": {
+						"$media": {
+							"url": "https://kanzaki-web.com/wp-content/uploads/2026/07/work-sea-crews.webp",
+							"alt": "津堅島シークルーズ ランディングページのファーストビュー",
+							"filename": "work-sea-crews.webp"
+						}
+					},
+					"sort_order": 5,
+					"is_sub": false,
+					"badge": "実案件",
+					"eyebrow": "Works — LP Design（実案件）",
+					"role": "デザイン・ディレクション・原稿・写真素材",
+					"tools": "Figma / Photoshop / Illustrator",
+					"site_url": "https://sea-crews.com/lp2026/",
+					"figma_url": "https://www.figma.com/design/OuISLNKM6IzqywEWiy7vgQ/%E3%82%B7%E3%83%BC%E3%82%AF%E3%83%AB%E3%83%BC%E3%82%BALP--7-2%E4%BF%AE%E6%AD%A3-?node-id=1526-179",
+					"device_frame": false,
+					"no_device_frame": false,
+					"body": [
+						{
+							"_version": 1,
+							"_key": "sea-crews-k33",
+							"_type": "work_heading",
+							"title_en": "Purpose",
+							"title": "制作の目的"
+						},
+						{
+							"_type": "work_text",
+							"_version": 1,
+							"_key": "sea-crews-k36",
+							"body": [
+								{
+									"_type": "block",
+									"_key": "k35",
+									"style": "normal",
+									"markDefs": [],
+									"children": [
+										{
+											"_type": "span",
+											"_key": "k34",
+											"text": "沖縄県うるま市・津堅島でパラセーリングやボートシュノーケリングを提供する「津堅島シークルーズ」の予約獲得を目的としたランディングページです。沖縄旅行を計画する家族連れを主なターゲットに、「子どもと一緒でも安心して遊びたい」「いろいろなマリンスポーツを楽しみたい」「遊んだあとの食事まで済ませたい」という3つの悩みに順番に答えていく構成で、LINE予約とパラセーリング予約サイトの2つのコンバージョンへ導きます。",
+											"marks": []
+										}
+									]
+								},
+								{
+									"_type": "block",
+									"_key": "k38",
+									"style": "normal",
+									"markDefs": [],
+									"children": [
+										{
+											"_type": "span",
+											"_key": "k37",
+											"text": "本案件の担当はデザイン・ディレクション・原稿・写真素材の用意まで。実装は別のコーダーが行うため、デザインの意図が正確に伝わるデータづくりと受け渡しを含めて進行しました。",
+											"marks": []
+										}
+									]
+								}
+							]
+						},
+						{
+							"_version": 1,
+							"_key": "sea-crews-k39",
+							"_type": "work_figure",
+							"image": {
+								"$media": {
+									"url": "https://kanzaki-web.com/wp-content/uploads/2026/10/work-sea-crews-figma-board.webp",
+									"alt": "Figmaのコンポーネント置き場。タブ・予約ボタン・料金カード・Q&Aなどのパーツと、その状態ごとのバリアントを並べたもの",
+									"filename": "work-sea-crews-figma-board.webp"
+								}
+							},
+							"caption": "Figma のコンポーネント（パーツ）。タブやボタンは状態ごとにバリアントで持たせた"
+						},
+						{
+							"_version": 1,
+							"_key": "sea-crews-k3a",
+							"_type": "work_figure",
+							"image": {
+								"$media": {
+									"url": "https://kanzaki-web.com/wp-content/uploads/2026/10/work-sea-crews-figma-qabox.webp",
+									"alt": "Q&Aボックスの閉じた状態と開いた状態のバリアント。開いた状態にauto-layoutの余白をピンクで重ねたもの",
+									"filename": "work-sea-crews-figma-qabox.webp"
+								}
+							},
+							"caption": "Q&A のバリアント（閉／開）と auto-layout の余白。値は Figma の設定そのまま"
+						},
+						{
+							"_version": 1,
+							"_key": "sea-crews-k3b",
+							"_type": "work_heading",
+							"title_en": "Tone & Visual",
+							"title": "トーンとビジュアルの設計"
+						},
+						{
+							"_type": "work_text",
+							"_version": 1,
+							"_key": "sea-crews-k3e",
+							"body": [
+								{
+									"_type": "block",
+									"_key": "k3d",
+									"style": "normal",
+									"markDefs": [],
+									"children": [
+										{
+											"_type": "span",
+											"_key": "k3c",
+											"text": "最大の商品は「海そのもの」だと考え、ファーストビューは海中の実写写真を全面に使いました。透明度の高い海と子どもの笑顔が一枚で伝わるカットに、白フチの筆致風レタリングでキャッチコピーを重ね、旅行先で味わう非日常の高揚感を演出しています。",
+											"marks": []
+										}
+									]
+								}
+							]
+						},
+						{
+							"_version": 1,
+							"_key": "sea-crews-k3f",
+							"_type": "work_figure",
+							"image": {
+								"$media": {
+									"url": "https://kanzaki-web.com/wp-content/uploads/2026/10/work-sea-crews-devices.webp",
+									"alt": "津堅島シークルーズLPのファーストビュー。PCとスマートフォンの表示を並べたもの",
+									"filename": "work-sea-crews-devices.webp"
+								}
+							},
+							"caption": "ファーストビュー（PC／SP）。海中の実写に白フチのレタリング、CTAはLINE＝グリーン／予約サイト＝ブルー"
+						},
+						{
+							"_type": "work_text",
+							"_version": 1,
+							"_key": "sea-crews-k3i",
+							"body": [
+								{
+									"_type": "block",
+									"_key": "k3h",
+									"style": "normal",
+									"markDefs": [],
+									"children": [
+										{
+											"_type": "span",
+											"_key": "k3g",
+											"text": "全体は海のブルーを基調に、ページを案内するキャラクターイラストを併用。「実写＝海の魅力と透明度の証拠」「イラスト＝親しみやすさと安心感」と役割を分担させることで、家族連れが構えずに読み進められるトーンにまとめました。CTAはLINE予約をグリーン、予約サイトをブルーと行き先ごとに色を分け、迷わず選べるようにしています。",
+											"marks": []
+										}
+									]
+								}
+							]
+						},
+						{
+							"_version": 1,
+							"_key": "sea-crews-k3j",
+							"_type": "work_heading",
+							"title_en": "Copy & Materials",
+							"title": "原稿・素材の工夫"
+						},
+						{
+							"_type": "work_text",
+							"_version": 1,
+							"_key": "sea-crews-k3m",
+							"body": [
+								{
+									"_type": "block",
+									"_key": "k3l",
+									"style": "normal",
+									"markDefs": [],
+									"children": [
+										{
+											"_type": "span",
+											"_key": "k3k",
+											"text": "キャッチコピー「遊びも、非日常も、安心も、津堅島シークルーズで全部叶えよう！」は、ターゲットの3つの悩みをそのまま裏返した設計です。本文も「悩みの列挙→津堅島シークルーズなら叶う」という受け答えの流れで書き、読み進めるほど自分ごと化する原稿を目指しました。",
+											"marks": []
+										}
+									]
+								}
+							]
+						},
+						{
+							"_version": 1,
+							"_key": "sea-crews-k3n",
+							"_type": "work_figure",
+							"image": {
+								"$media": {
+									"url": "https://kanzaki-web.com/wp-content/uploads/2026/10/work-sea-crews-copy.webp",
+									"alt": "悩みの節と回答の節。家族連れの3つの悩みを並べ、「その理想 津堅島シークルーズなら叶います」で答える構成",
+									"filename": "work-sea-crews-copy.webp"
+								}
+							},
+							"caption": "悩みの列挙 → 「なら叶います」で答える原稿の流れ"
+						},
+						{
+							"_type": "work_text",
+							"_version": 1,
+							"_key": "sea-crews-k3q",
+							"body": [
+								{
+									"_type": "block",
+									"_key": "k3p",
+									"style": "normal",
+									"markDefs": [],
+									"children": [
+										{
+											"_type": "span",
+											"_key": "k3o",
+											"text": "写真素材は現地の写真から透明度と楽しさが伝わるカットを選定・調整して使用。料金や当日予約の相談可否といった、予約前の不安を解消する情報もあわせて原稿に織り込んでいます。",
+											"marks": []
+										}
+									]
+								}
+							]
+						},
+						{
+							"_version": 1,
+							"_key": "sea-crews-k3r",
+							"_type": "work_heading",
+							"title_en": "",
+							"title": "ステッカーの制作"
+						},
+						{
+							"_type": "work_text",
+							"_version": 1,
+							"_key": "sea-crews-k3u",
+							"body": [
+								{
+									"_type": "block",
+									"_key": "k3t",
+									"style": "normal",
+									"markDefs": [],
+									"children": [
+										{
+											"_type": "span",
+											"_key": "k3s",
+											"text": "サイトのデザインに続けて、ステッカーも担当しました。制作から入稿データの作成まで一人で行っています。",
+											"marks": []
+										}
+									]
+								},
+								{
+									"_type": "block",
+									"_key": "k3w",
+									"style": "normal",
+									"markDefs": [],
+									"children": [
+										{
+											"_type": "span",
+											"_key": "k3v",
+											"text": "パラセーリングを楽しむキャラクターと、手書き風のロゴ「OKINAWA SEACREWS!」を組み合わせたデザインです。カラー版のほかに、かすれた質感の1色版を茶と緑の2種類用意しました。",
+											"marks": []
+										}
+									]
+								}
+							]
+						},
+						{
+							"_type": "work_variation",
+							"_version": 1,
+							"_key": "sea-crews-k3x",
+							"label": "",
+							"layout": "trio",
+							"images": [
+								{
+									"image": {
+										"$media": {
+											"url": "https://kanzaki-web.com/wp-content/uploads/2026/07/work-sea-crews-sticker-color.webp",
+											"alt": "津堅島シークルーズのステッカー カラー版。パラセーリングをするキャラクターと「OKINAWA SEACREWS!」のロゴ",
+											"filename": "work-sea-crews-sticker-color.webp"
+										}
+									},
+									"caption": "カラー版",
+									"display_width": 800
+								},
+								{
+									"image": {
+										"$media": {
+											"url": "https://kanzaki-web.com/wp-content/uploads/2026/07/work-sea-crews-sticker-brown.webp",
+											"alt": "津堅島シークルーズのステッカー 茶1色版。かすれた質感で仕上げたもの",
+											"filename": "work-sea-crews-sticker-brown.webp"
+										}
+									},
+									"caption": "茶1色版",
+									"display_width": 800
+								},
+								{
+									"image": {
+										"$media": {
+											"url": "https://kanzaki-web.com/wp-content/uploads/2026/07/work-sea-crews-sticker-green.webp",
+											"alt": "津堅島シークルーズのステッカー 緑1色版。ロゴを縁取りで囲んだもの",
+											"filename": "work-sea-crews-sticker-green.webp"
+										}
+									},
+									"caption": "緑1色版",
+									"display_width": 800
+								}
+							],
+							"text": []
+						}
+					]
+				},
+				"taxonomies": {
+					"category": [
+						"design"
+					]
+				}
+			},
+			{
+				"id": "work-fukuzatsu-renai",
+				"slug": "fukuzatsu-renai",
+				"status": "published",
+				"data": {
+					"title": "複雑恋愛LP",
+					"subtitle": "広告用LP",
+					"excerpt": "Webメディアの記事から誘導する、電話占いウィルの広告用LP。依頼元の構成案をもとにデザインとコーディングを担当し、画像・フォントの軽量化と、納品先の制約に合わせたビルドの仕組みまで手がけました。",
+					"featured_image": {
+						"$media": {
+							"url": "https://kanzaki-web.com/wp-content/uploads/2026/11/work-fukuzatsu-renai.webp",
+							"alt": "複雑恋愛LPのスマートフォン表示を3画面並べたもの。ファーストビュー、鑑定師の一覧、特典の案内",
+							"filename": "work-fukuzatsu-renai.webp"
+						}
+					},
+					"sort_order": 6,
+					"is_sub": false,
+					"badge": "実案件",
+					"eyebrow": "Works — Landing Page（実案件）",
+					"role": "デザイン・コーディング",
+					"tools": "Vite / HTML / SCSS / JavaScript",
+					"site_url": "https://kanzaki-web.com/demo/fukuzatu/",
+					"figma_url": "",
+					"device_frame": false,
+					"no_device_frame": true,
+					"body": [
+						{
+							"_version": 1,
+							"_key": "fukuzatsu-renai-k3y",
+							"_type": "work_heading",
+							"title_en": "Purpose",
+							"title": "制作の目的"
+						},
+						{
+							"_type": "work_text",
+							"_version": 1,
+							"_key": "fukuzatsu-renai-k41",
+							"body": [
+								{
+									"_type": "block",
+									"_key": "k40",
+									"style": "normal",
+									"markDefs": [],
+									"children": [
+										{
+											"_type": "span",
+											"_key": "k3z",
+											"text": "女性向けWebメディア「女子SPA!」に出稿した記事から誘導する、電話占いウィルの広告用LPです。対象は複雑な恋愛に悩む30〜40代の女性で、ゴールは会員登録。依頼元からExcelで受け取った構成案（全12ブロックのラフ・注釈・素材）をもとに、デザインとコーディングを担当しました。",
+											"marks": []
+										}
+									]
+								}
+							]
+						},
+						{
+							"_version": 1,
+							"_key": "fukuzatsu-renai-k42",
+							"_type": "work_figure",
+							"image": {
+								"$media": {
+									"url": "https://kanzaki-web.com/wp-content/uploads/2026/11/work-fukuzatsu-renai-fv.webp",
+									"alt": "複雑恋愛LPのファーストビューと「こんなお悩みありませんか？」の節。スマートフォン表示を2画面並べたもの",
+									"filename": "work-fukuzatsu-renai-fv.webp"
+								}
+							},
+							"caption": "ファーストビューとお悩みの節（SP表示）。登録への導線はページ内で6回くり返す"
+						},
+						{
+							"_version": 1,
+							"_key": "fukuzatsu-renai-k43",
+							"_type": "work_heading",
+							"title_en": "Coding",
+							"title": "実装の工夫"
+						},
+						{
+							"_type": "work_text",
+							"_version": 1,
+							"_key": "fukuzatsu-renai-k46",
+							"body": [
+								{
+									"_type": "block",
+									"_key": "k45",
+									"style": "normal",
+									"markDefs": [],
+									"children": [
+										{
+											"_type": "span",
+											"_key": "k44",
+											"text": "支給素材は合計9.4MBあり、すべてWebPに変換・最適化して1.4MBまで軽くしました。Webフォントは、このページで実際に使う622字だけを含むサブセットを自前で配信し、Google Fontsから読み込んでいた1,713KBを533KBに抑えています。",
+											"marks": []
+										}
+									]
+								},
+								{
+									"_type": "block",
+									"_key": "k48",
+									"style": "normal",
+									"markDefs": [],
+									"children": [
+										{
+											"_type": "span",
+											"_key": "k47",
+											"text": "納品先の社内システムが .svg と .woff2 を受け付けないことが、アップロード後の実測で分かりました。そこでビルドの出力時だけ、SVGはWebPへ、フォントは別の拡張子へ自動で変換する仕組みにし、受け付けない形式の参照が残っていればビルドを止める検査も入れました。開発中のソースはそのままで、納品物だけが制約に合う形になります。",
+											"marks": []
+										}
+									]
+								}
+							]
+						},
+						{
+							"_version": 1,
+							"_key": "fukuzatsu-renai-k49",
+							"_type": "work_figure",
+							"image": {
+								"$media": {
+									"url": "https://kanzaki-web.com/wp-content/uploads/2026/11/work-fukuzatsu-renai-detail.webp",
+									"alt": "鑑定師の紹介（鑑定タイプをスライダーで示す表）と、初回特典の節。スマートフォン表示を2画面並べたもの",
+									"filename": "work-fukuzatsu-renai-detail.webp"
+								}
+							},
+							"caption": "鑑定師の紹介と特典の節（SP表示）"
+						}
+					]
+				},
+				"taxonomies": {
+					"category": [
+						"coding",
+						"design"
+					]
+				}
+			},
+			{
+				"id": "work-iyashi-flyer",
+				"slug": "iyashi-flyer",
+				"status": "published",
+				"data": {
+					"title": "癒しフェア チラシ",
+					"subtitle": "イベント配布チラシ（B6両面・2ブランド）",
+					"excerpt": "イベント「癒しフェア」で配布した、電話占いリノアとセラ、2ブランドのB6両面チラシ。どちらも表は来場者への特典、裏は占い師の募集と、1枚で2種類の読み手に向けて構成し、入稿データまで作成しました。",
+					"featured_image": {
+						"$media": {
+							"url": "https://kanzaki-web.com/wp-content/uploads/2026/11/work-iyashi-flyer.webp",
+							"alt": "癒しフェアで配布した、電話占いリノアと電話占いセラのチラシの表面を並べたもの",
+							"filename": "work-iyashi-flyer.webp"
+						}
+					},
+					"sort_order": 7,
+					"is_sub": true,
+					"badge": "実案件",
+					"eyebrow": "Works — Flyer（実案件）",
+					"role": "デザイン・入稿データ作成",
+					"tools": "Illustrator / Photoshop",
+					"site_url": "",
+					"figma_url": "",
+					"device_frame": false,
+					"no_device_frame": false,
+					"body": [
+						{
+							"_version": 1,
+							"_key": "iyashi-flyer-k4a",
+							"_type": "work_heading",
+							"title_en": "Purpose",
+							"title": "制作の目的"
+						},
+						{
+							"_type": "work_text",
+							"_version": 1,
+							"_key": "iyashi-flyer-k4d",
+							"body": [
+								{
+									"_type": "block",
+									"_key": "k4c",
+									"style": "normal",
+									"markDefs": [],
+									"children": [
+										{
+											"_type": "span",
+											"_key": "k4b",
+											"text": "イベント「癒しフェア」の会場で配布した、電話占いリノアと電話占いセラ、2ブランドのB6両面チラシです。どちらも表は来場者に向けた特典の案内、裏は占い師の募集で、1枚で2種類の読み手に届ける構成にしました。",
+											"marks": []
+										}
+									]
+								}
+							]
+						},
+						{
+							"_version": 1,
+							"_key": "iyashi-flyer-k4e",
+							"_type": "work_figure",
+							"image": {
+								"$media": {
+									"url": "https://kanzaki-web.com/wp-content/uploads/2026/11/work-iyashi-flyer-linoa.webp",
+									"alt": "電話占いリノアのチラシの表面と裏面。表は「業界屈指の実力派占い師が勢揃い」と特典、裏は「看板占い師大募集」と報酬の条件",
+									"filename": "work-iyashi-flyer-linoa.webp"
+								}
+							},
+							"caption": "電話占いリノア（表・裏）。赤い額と金の帯で、特典と報酬を華やかに見せる"
+						},
+						{
+							"_version": 1,
+							"_key": "iyashi-flyer-k4f",
+							"_type": "work_heading",
+							"title_en": "Design",
+							"title": "デザインの工夫"
+						},
+						{
+							"_type": "work_text",
+							"_version": 1,
+							"_key": "iyashi-flyer-k4i",
+							"body": [
+								{
+									"_type": "block",
+									"_key": "k4h",
+									"style": "normal",
+									"markDefs": [],
+									"children": [
+										{
+											"_type": "span",
+											"_key": "k4g",
+											"text": "同じB6・同じ構成の中で、ブランドごとに印象を作り分けています。リノアは赤と金で華やかに、キャッチと特典を赤い額の中にまとめました。セラは空と雲の背景にアーチ型の枠で3人の鑑定師を並べ、明るく親しみやすいトーンにしています。",
+											"marks": []
+										}
+									]
+								},
+								{
+									"_type": "block",
+									"_key": "k4k",
+									"style": "normal",
+									"markDefs": [],
+									"children": [
+										{
+											"_type": "span",
+											"_key": "k4j",
+											"text": "どちらも、特典や報酬の数字はいちばん大きく見せ、下部のロゴ・検索窓・QRコードは表裏で同じ配置にそろえて、どちらの面を見てもサイトへたどり着けるようにしました。入稿データは文字のアウトライン化・塗り足し・トンボまで作成しています。",
+											"marks": []
+										}
+									]
+								}
+							]
+						},
+						{
+							"_version": 1,
+							"_key": "iyashi-flyer-k4l",
+							"_type": "work_figure",
+							"image": {
+								"$media": {
+									"url": "https://kanzaki-web.com/wp-content/uploads/2026/11/work-iyashi-flyer-sela.webp",
+									"alt": "電話占いセラのチラシの表面と裏面。表は「あの人気鑑定師が、電話占いセラに。」と3人の鑑定師、裏は「占い師大募集」と分給の条件",
+									"filename": "work-iyashi-flyer-sela.webp"
+								}
+							},
+							"caption": "電話占いセラ（表・裏）。空と雲の背景にアーチ型の枠で鑑定師を並べた"
+						}
+					]
+				},
+				"taxonomies": {
+					"category": [
+						"design"
+					]
+				}
+			},
+			{
+				"id": "work-banner-fruit",
+				"slug": "banner-fruit",
+				"status": "published",
+				"data": {
+					"title": "バナー制作",
+					"subtitle": "",
+					"excerpt": "電話占いサービス「Sela（セラ）」の実案件広告バナーを担当。あわせて、自主制作（架空案件）のフルーツサブスク「フルハビ」の提案バナーも掲載しています。",
+					"featured_image": {
+						"$media": {
+							"url": "https://kanzaki-web.com/wp-content/uploads/2026/01/work-banner-sela-thumb-1.webp",
+							"alt": "電話占いSelaの広告バナー（実案件）",
+							"filename": "work-banner-sela-thumb-1.webp"
+						}
+					},
+					"sort_order": 8,
+					"is_sub": true,
+					"badge": "実案件あり",
+					"eyebrow": "Works — Banner（実案件あり）",
+					"role": "デザイン",
+					"tools": "Photoshop / Illustrator",
+					"site_url": "",
+					"figma_url": "",
+					"device_frame": false,
+					"no_device_frame": false,
+					"body": [
+						{
+							"_version": 1,
+							"_key": "banner-fruit-k4m",
+							"_type": "work_heading",
+							"title_en": "Client Work",
+							"title": "実案件 — 電話占い「Sela」広告バナー"
+						},
+						{
+							"_type": "work_text",
+							"_version": 1,
+							"_key": "banner-fruit-k4p",
+							"body": [
+								{
+									"_type": "block",
+									"_key": "k4o",
+									"style": "normal",
+									"markDefs": [],
+									"children": [
+										{
+											"_type": "span",
+											"_key": "k4n",
+											"text": "電話占いサービス「Sela（セラ）」の広告用バナーを実案件として担当しました。訴求の異なる2テーマを制作し、うち1テーマは配信で検証できるA/Bテスト用の2パターン構成です。",
+											"marks": []
+										}
+									]
+								}
+							]
+						},
+						{
+							"_type": "work_variation",
+							"_version": 1,
+							"_key": "banner-fruit-k4q",
+							"label": "恋愛の悩み訴求（A/Bテスト用2パターン）",
+							"layout": "pair",
+							"images": [
+								{
+									"image": {
+										"$media": {
+											"url": "https://kanzaki-web.com/wp-content/themes/kanzaki/assets/images/work-banner-sela-a1.webp",
+											"alt": "電話占いSela 恋愛の悩み訴求バナー ver.1（鑑定師1人）",
+											"filename": "work-banner-sela-a1.webp"
+										}
+									},
+									"caption": "ver.1（鑑定師1人）— 300 × 250px",
+									"display_width": 300
+								},
+								{
+									"image": {
+										"$media": {
+											"url": "https://kanzaki-web.com/wp-content/themes/kanzaki/assets/images/work-banner-sela-a2.webp",
+											"alt": "電話占いSela 恋愛の悩み訴求バナー ver.2（鑑定師の集合）",
+											"filename": "work-banner-sela-a2.webp"
+										}
+									},
+									"caption": "ver.2（鑑定師集合）— 300 × 250px",
+									"display_width": 300
+								}
+							],
+							"text": [
+								{
+									"_type": "block",
+									"_key": "k4t",
+									"style": "normal",
+									"markDefs": [],
+									"children": [
+										{
+											"_type": "span",
+											"_key": "k4r",
+											"text": "ターゲット：",
+											"marks": [
+												"strong"
+											]
+										},
+										{
+											"_type": "span",
+											"_key": "k4s",
+											"text": "復縁や片思いなど、答えの出ない恋愛の悩みを抱える20〜40代の女性。夜にひとりでスマートフォンを眺めながら、不安を検索してしまう場面を想定しました。",
+											"marks": []
+										}
+									]
+								},
+								{
+									"_type": "block",
+									"_key": "k4v",
+									"style": "normal",
+									"markDefs": [],
+									"children": [
+										{
+											"_type": "span",
+											"_key": "k4u",
+											"text": "「この恋、諦めるべき？それとも、待つべき？」と問いかけるコピーで悩みを自分ごと化し、「今すぐ無料で占う」のCTAへ導く構成です。A/Bテストで配信検証できるよう、コピー・CTA・レイアウトは共通のまま、鑑定師1人の親密さで訴えるver.1と、複数の鑑定師から選べる安心感で訴える集合のver.2の2パターンを制作。背景はオーロラ調のグラデーションで占いらしい神秘性を演出し、CTAはピンクの六角形で最後に視線が止まるようにしています。",
+											"marks": []
+										}
+									]
+								}
+							]
+						},
+						{
+							"_type": "work_variation",
+							"_version": 1,
+							"_key": "banner-fruit-k4w",
+							"label": "初回特典訴求",
+							"layout": "default",
+							"images": [
+								{
+									"image": {
+										"$media": {
+											"url": "https://kanzaki-web.com/wp-content/themes/kanzaki/assets/images/work-banner-sela-b.webp",
+											"alt": "電話占いSela 初回特典訴求バナー（無料登録で初回最大10,000円分の特典プレゼント）",
+											"filename": "work-banner-sela-b.webp"
+										}
+									},
+									"caption": "Medium Rectangle — 300 × 250px",
+									"display_width": 300
+								}
+							],
+							"text": [
+								{
+									"_type": "block",
+									"_key": "k4z",
+									"style": "normal",
+									"markDefs": [],
+									"children": [
+										{
+											"_type": "span",
+											"_key": "k4x",
+											"text": "ターゲット：",
+											"marks": [
+												"strong"
+											]
+										},
+										{
+											"_type": "span",
+											"_key": "k4y",
+											"text": "サービスに興味はあるものの、料金への不安から登録をためらっている見込みユーザー。「最後のひと押し」を狙う特典訴求です。",
+											"marks": []
+										}
+									]
+								},
+								{
+									"_type": "block",
+									"_key": "k51",
+									"style": "normal",
+									"markDefs": [],
+									"children": [
+										{
+											"_type": "span",
+											"_key": "k50",
+											"text": "「無料登録で初回最大10,000円分」の特典を主役に、金色の円形プレートと大きな数字でお得感をストレートに表現。夜空の紺と金のコントラストで神秘性と高級感を両立させ、リボン型の「まずは無料で占ってみる」で登録のハードルを下げています。高解像度の元データ（1600×1600px）から各媒体サイズへ展開できるデータ設計にしました。",
+											"marks": []
+										}
+									]
+								}
+							]
+						},
+						{
+							"_version": 1,
+							"_key": "banner-fruit-k52",
+							"_type": "work_heading",
+							"title_en": "Self-Initiated",
+							"title": "自主制作（架空案件）— フルーツサブスク「フルハビ」"
+						},
+						{
+							"_type": "work_text",
+							"_version": 1,
+							"_key": "banner-fruit-k55",
+							"body": [
+								{
+									"_type": "block",
+									"_key": "k54",
+									"style": "normal",
+									"markDefs": [],
+									"children": [
+										{
+											"_type": "span",
+											"_key": "k53",
+											"text": "サービス・企業ともに架空で設定し、コンセプト設計から行った自主制作です。「新しいフルーツ習慣を気軽に始めてほしい」という想いを込めた新発売の告知バナーとして、ターゲットによって響く訴求は異なるという考えから、コンセプトの異なる複数案を展開しました。",
+											"marks": []
+										}
+									]
+								},
+								{
+									"_type": "block",
+									"_key": "k57",
+									"style": "normal",
+									"markDefs": [],
+									"children": [
+										{
+											"_type": "span",
+											"_key": "k56",
+											"text": "株式会社フルスクが展開するフルーツサブスク「フルハビ」の新発売告知として、リーダーボード（728×90px）とミディアムレクタングル（300×250px）の2サイズを1組に複数案を制作。初回お試しセット（¥1,500・税込送料込）の申込促進、サブスク登録の後押し、ブランド認知の向上を狙いとしています。",
+											"marks": []
+										}
+									]
+								}
+							]
+						},
+						{
+							"_version": 1,
+							"_key": "banner-fruit-k58",
+							"_type": "work_heading",
+							"title_en": "Variations",
+							"title": "3つの提案"
+						},
+						{
+							"_type": "work_text",
+							"_version": 1,
+							"_key": "banner-fruit-k5b",
+							"body": [
+								{
+									"_type": "block",
+									"_key": "k5a",
+									"style": "normal",
+									"markDefs": [],
+									"children": [
+										{
+											"_type": "span",
+											"_key": "k59",
+											"text": "各案とも、リーダーボード（728×90px）とミディアムレクタングル（300×250px）の2サイズ1組で制作しました。",
+											"marks": []
+										}
+									]
+								}
+							]
+						},
+						{
+							"_type": "work_variation",
+							"_version": 1,
+							"_key": "banner-fruit-k5c",
+							"label": "A案 — インパクト訴求",
+							"layout": "default",
+							"images": [
+								{
+									"image": {
+										"$media": {
+											"url": "https://kanzaki-web.com/wp-content/themes/kanzaki/assets/images/work-banner-a-rect.webp",
+											"alt": "A案 ミディアムレクタングルサイズのバナー",
+											"filename": "work-banner-a-rect.webp"
+										}
+									},
+									"caption": "Medium Rectangle — 300 × 250px",
+									"display_width": 300
+								},
+								{
+									"image": {
+										"$media": {
+											"url": "https://kanzaki-web.com/wp-content/themes/kanzaki/assets/images/work-banner-a-board.webp",
+											"alt": "A案 リーダーボードサイズのバナー",
+											"filename": "work-banner-a-board.webp"
+										}
+									},
+									"caption": "Leaderboard — 728 × 90px",
+									"display_width": 1456
+								}
+							],
+							"text": [
+								{
+									"_type": "block",
+									"_key": "k5f",
+									"style": "normal",
+									"markDefs": [],
+									"children": [
+										{
+											"_type": "span",
+											"_key": "k5d",
+											"text": "ターゲット：",
+											"marks": [
+												"strong"
+											]
+										},
+										{
+											"_type": "span",
+											"_key": "k5e",
+											"text": "20〜40代の幅広い男女層。仕事や家事に忙しい人の目にパッと留まり、興味を引くインパクト重視のデザインを意識しました。",
+											"marks": []
+										}
+									]
+								},
+								{
+									"_type": "block",
+									"_key": "k5h",
+									"style": "normal",
+									"markDefs": [],
+									"children": [
+										{
+											"_type": "span",
+											"_key": "k5g",
+											"text": "「新しいフルーツ習慣を気軽に始めてほしい」という想いを込め、明るい黄色と青の補色でインパクトを演出。縦組・横組の文字配置で遊び心を加えて視線を誘導し、1,500円の初回お試しセットというお得感と手軽さを前面に出し、「ちょっと試してみたい」と感じさせるデザインを目指しました。",
+											"marks": []
+										}
+									]
+								}
+							]
+						},
+						{
+							"_type": "work_variation",
+							"_version": 1,
+							"_key": "banner-fruit-k5i",
+							"label": "B案 — ナチュラル訴求",
+							"layout": "default",
+							"images": [
+								{
+									"image": {
+										"$media": {
+											"url": "https://kanzaki-web.com/wp-content/themes/kanzaki/assets/images/work-banner-b-rect.webp",
+											"alt": "B案 ミディアムレクタングルサイズのバナー",
+											"filename": "work-banner-b-rect.webp"
+										}
+									},
+									"caption": "Medium Rectangle — 300 × 250px",
+									"display_width": 300
+								},
+								{
+									"image": {
+										"$media": {
+											"url": "https://kanzaki-web.com/wp-content/themes/kanzaki/assets/images/work-banner-b-board.webp",
+											"alt": "B案 リーダーボードサイズのバナー",
+											"filename": "work-banner-b-board.webp"
+										}
+									},
+									"caption": "Leaderboard — 728 × 90px",
+									"display_width": 1456
+								}
+							],
+							"text": [
+								{
+									"_type": "block",
+									"_key": "k5l",
+									"style": "normal",
+									"markDefs": [],
+									"children": [
+										{
+											"_type": "span",
+											"_key": "k5j",
+											"text": "ターゲット：",
+											"marks": [
+												"strong"
+											]
+										},
+										{
+											"_type": "span",
+											"_key": "k5k",
+											"text": "全年代。特定の年齢層を限定せず、子どもから大人まで誰もが「おいしそう」「試したい」と思える普遍的な魅力を意識しました。",
+											"marks": []
+										}
+									]
+								},
+								{
+									"_type": "block",
+									"_key": "k5n",
+									"style": "normal",
+									"markDefs": [],
+									"children": [
+										{
+											"_type": "span",
+											"_key": "k5m",
+											"text": "背景に木の温かみを取り入れ、フルーツ本来の自然さ・みずみずしさを表現。明るい色合いと余白を活かしたシンプルなレイアウトで主役のフルーツを際立たせ、見た瞬間に「新鮮」「ヘルシー」「おいしそう」と直感的に感じられるよう工夫しました。",
+											"marks": []
+										}
+									]
+								}
+							]
+						},
+						{
+							"_type": "work_variation",
+							"_version": 1,
+							"_key": "banner-fruit-k5o",
+							"label": "C案 — ライフスタイル訴求",
+							"layout": "default",
+							"images": [
+								{
+									"image": {
+										"$media": {
+											"url": "https://kanzaki-web.com/wp-content/themes/kanzaki/assets/images/work-banner-c-rect.webp",
+											"alt": "C案 ミディアムレクタングルサイズのバナー",
+											"filename": "work-banner-c-rect.webp"
+										}
+									},
+									"caption": "Medium Rectangle — 300 × 250px",
+									"display_width": 300
+								},
+								{
+									"image": {
+										"$media": {
+											"url": "https://kanzaki-web.com/wp-content/themes/kanzaki/assets/images/work-banner-c-board.webp",
+											"alt": "C案 リーダーボードサイズのバナー",
+											"filename": "work-banner-c-board.webp"
+										}
+									},
+									"caption": "Leaderboard — 728 × 90px",
+									"display_width": 1456
+								}
+							],
+							"text": [
+								{
+									"_type": "block",
+									"_key": "k5r",
+									"style": "normal",
+									"markDefs": [],
+									"children": [
+										{
+											"_type": "span",
+											"_key": "k5p",
+											"text": "ターゲット：",
+											"marks": [
+												"strong"
+											]
+										},
+										{
+											"_type": "span",
+											"_key": "k5q",
+											"text": "20〜30代の若い世代。フルーツサブスクを新しいライフスタイルの一部として取り入れ、日常を豊かにしたいと考える層を想定しました。",
+											"marks": []
+										}
+									]
+								},
+								{
+									"_type": "block",
+									"_key": "k5t",
+									"style": "normal",
+									"markDefs": [],
+									"children": [
+										{
+											"_type": "span",
+											"_key": "k5s",
+											"text": "人物写真を用いることでサービスを身近に演出。ブランドカラーのピンクと緑を基調に、キャッチコピーやサービス説明を視覚的に強調し、気軽に始められること、日々の生活を彩る楽しさが伝わるようデザインしました。",
+											"marks": []
+										}
+									]
+								}
+							]
+						}
+					]
+				},
+				"taxonomies": {
+					"category": [
+						"design"
+					]
+				}
+			},
+			{
+				"id": "work-spark-links",
+				"slug": "spark-links",
+				"status": "published",
+				"data": {
+					"title": "Spark Links",
+					"subtitle": "架空の飲料メーカーサイト",
+					"excerpt": "架空の飲料メーカー「Spark Links」のブランドサイト。ペルソナ設計からデザイン・実装まで一貫して担当しました。",
+					"featured_image": {
+						"$media": {
+							"url": "https://kanzaki-web.com/wp-content/uploads/2026/07/work-sparklinks.webp",
+							"alt": "Spark Links Webサイトのスクリーンショット",
+							"filename": "work-sparklinks.webp"
+						}
+					},
+					"sort_order": 9,
+					"is_sub": true,
+					"badge": "",
+					"eyebrow": "Works — Corporate Site",
+					"role": "デザイン・コーディング・ディレクション",
+					"tools": "Figma / Photoshop / Illustrator / HTML / SCSS / JavaScript",
+					"site_url": "https://kanzaki-web.com/demo/site02/index.html",
+					"figma_url": "https://www.figma.com/design/uiIvSX4zkdf5aHMtXdhjFm/%E3%83%AF%E3%82%A4%E3%83%A4%E3%83%BC%E3%83%95%E3%83%AC%E3%83%BC%E3%83%A0?node-id=0-1",
+					"device_frame": false,
+					"no_device_frame": false,
+					"body": [
+						{
+							"_version": 1,
+							"_key": "spark-links-k5u",
+							"_type": "work_heading",
+							"title_en": "Purpose",
+							"title": "制作の目的"
+						},
+						{
+							"_type": "work_text",
+							"_version": 1,
+							"_key": "spark-links-k5x",
+							"body": [
+								{
+									"_type": "block",
+									"_key": "k5w",
+									"style": "normal",
+									"markDefs": [],
+									"children": [
+										{
+											"_type": "span",
+											"_key": "k5v",
+											"text": "ブランディングとユーザーへの情報提供を両立することを目的に制作しました。「日常に、ひらめきと繋がりを」という企業理念のもと、製品紹介を軸に、企業理念・キャンペーン・飲み方提案・CSR活動など多様なコンテンツを整理し、信頼感と親しみやすさのある企業像を伝える設計としています。",
+											"marks": []
+										}
+									]
+								},
+								{
+									"_type": "block",
+									"_key": "k5z",
+									"style": "normal",
+									"markDefs": [],
+									"children": [
+										{
+											"_type": "span",
+											"_key": "k5y",
+											"text": "「製品を知り、楽しみ、つながる」体験導線を重視し、ECやSNSへ自然に誘導できる構成に。清涼飲料に関心のある10〜50代の男女を主なターゲットに、初めて訪れるユーザーから継続的なファン層まで幅広く対応できる構成を意識しました。",
+											"marks": []
+										}
+									]
+								}
+							]
+						},
+						{
+							"_version": 1,
+							"_key": "spark-links-k60",
+							"_type": "work_heading",
+							"title_en": "Business",
+							"title": "事業概要（架空設定）"
+						},
+						{
+							"_type": "work_text",
+							"_version": 1,
+							"_key": "spark-links-k63",
+							"body": [
+								{
+									"_type": "block",
+									"_key": "k62",
+									"style": "normal",
+									"markDefs": [],
+									"children": [
+										{
+											"_type": "span",
+											"_key": "k61",
+											"text": "サイトの説得力を高めるため、企業設定そのものから作り込みました。「日常に、ひらめきと繋がりを」という企業理念のもと、炭酸飲料をコア事業に、サステナビリティを重視した持続可能な社会づくりに取り組む——という世界観を前提に情報を設計しています。",
+											"marks": []
+										}
+									]
+								}
+							]
+						},
+						{
+							"_version": 1,
+							"_key": "spark-links-k64",
+							"_type": "work_spec",
+							"rows": [
+								{
+									"term": "社名",
+									"desc": "スパーク・リンクス株式会社（Spark Links Inc.）"
+								},
+								{
+									"term": "設立",
+									"desc": "2005年4月"
+								},
+								{
+									"term": "資本金",
+									"desc": "20億円"
+								},
+								{
+									"term": "従業員数",
+									"desc": "720名（2025年3月時点／研究・製造部門含む）"
+								},
+								{
+									"term": "所在地",
+									"desc": "東京都渋谷区渋谷1-1-1 スパークリンクスタワー"
+								},
+								{
+									"term": "事業領域",
+									"desc": "炭酸飲料を軸とした飲料の製造・販売、サステナビリティ事業"
+								}
+							]
+						},
+						{
+							"_version": 1,
+							"_key": "spark-links-k65",
+							"_type": "work_heading",
+							"title_en": "Persona",
+							"title": "ターゲット・ペルソナ設計"
+						},
+						{
+							"_type": "work_text",
+							"_version": 1,
+							"_key": "spark-links-k68",
+							"body": [
+								{
+									"_type": "block",
+									"_key": "k67",
+									"style": "normal",
+									"markDefs": [],
+									"children": [
+										{
+											"_type": "span",
+											"_key": "k66",
+											"text": "「収益性・拡散性の高い理想型ペルソナ」と「既存顧客に多い現実型ペルソナ」をそれぞれ5名ずつ、計10名設計。訴求内容とコンテンツの優先順位を決める土台にしました。ここでは代表的な各3名を紹介します。",
+											"marks": []
+										}
+									]
+								},
+								{
+									"_type": "block",
+									"_key": "k6b",
+									"style": "normal",
+									"markDefs": [],
+									"children": [
+										{
+											"_type": "span",
+											"_key": "k69",
+											"text": "理想型ペルソナ",
+											"marks": [
+												"strong"
+											]
+										},
+										{
+											"_type": "span",
+											"_key": "k6a",
+											"text": "（収益性・拡散性の高い層）",
+											"marks": []
+										}
+									]
+								}
+							]
+						},
+						{
+							"_version": 1,
+							"_key": "spark-links-k6c",
+							"_type": "work_cases",
+							"items": [
+								{
+									"label": "田中 美咲 / 28歳・IT企業マーケター",
+									"text": "健康志向でSNS発信力が高く、トレンドに敏感。オーガニック・低糖質を求め、映えるパッケージデザインを重視。"
+								},
+								{
+									"label": "鈴木 大輔 / 35歳・営業職",
+									"text": "子育て中で家族の健康を重視する無添加志向。子どもも安心して飲める商品を、EC・定期購入で求める。"
+								},
+								{
+									"label": "山本 明子 / 42歳・管理栄養士",
+									"text": "栄養知識が深く信頼性を重視。科学的根拠のある健康成分や、専門家による解説コンテンツを求める。"
+								}
+							]
+						},
+						{
+							"_type": "work_text",
+							"_version": 1,
+							"_key": "spark-links-k6g",
+							"body": [
+								{
+									"_type": "block",
+									"_key": "k6f",
+									"style": "normal",
+									"markDefs": [],
+									"children": [
+										{
+											"_type": "span",
+											"_key": "k6d",
+											"text": "現実型ペルソナ",
+											"marks": [
+												"strong"
+											]
+										},
+										{
+											"_type": "span",
+											"_key": "k6e",
+											"text": "（既存顧客に多い層）",
+											"marks": []
+										}
+									]
+								}
+							]
+						},
+						{
+							"_version": 1,
+							"_key": "spark-links-k6h",
+							"_type": "work_cases",
+							"items": [
+								{
+									"label": "田村 真由 / 40歳・事務職",
+									"text": "健康志向だがこだわりは強くなく、コンビニ利用が多め。甘さ控えめ・低カロリーで、見慣れたブランドの安心感を求める。"
+								},
+								{
+									"label": "佐々木 洋介 / 50歳・公務員",
+									"text": "価格重視で毎日炭酸水を飲む習慣。手頃で続けやすく、スーパーやドラッグストアで買えることを重視。"
+								},
+								{
+									"label": "伊藤 沙織 / 32歳・派遣社員",
+									"text": "仕事中や休憩にリフレッシュ目的で微炭酸を飲む。爽快感はあるが強すぎない味を、コンビニ・自販機で手軽に。"
+								}
+							]
+						},
+						{
+							"_version": 1,
+							"_key": "spark-links-k6i",
+							"_type": "work_heading",
+							"title_en": "Strategy",
+							"title": "サイト設計・CV設計"
+						},
+						{
+							"_type": "work_text",
+							"_version": 1,
+							"_key": "spark-links-k6l",
+							"body": [
+								{
+									"_type": "block",
+									"_key": "k6k",
+									"style": "normal",
+									"markDefs": [],
+									"children": [
+										{
+											"_type": "span",
+											"_key": "k6j",
+											"text": "サイトの役割を「ブランド価値・企業理念・環境への取り組みを、ユーザー・投資家・パートナー企業へ分かりやすく伝えること」と定義。サイトコンセプトとして、次の4点を軸に情報を設計しました。",
+											"marks": []
+										}
+									]
+								},
+								{
+									"_type": "block",
+									"_key": "k6n",
+									"style": "normal",
+									"markDefs": [],
+									"children": [
+										{
+											"_type": "span",
+											"_key": "k6m",
+											"text": "ブランド価値・企業理念・環境への取り組みを、ユーザー／投資家／パートナー企業へ分かりやすく伝える",
+											"marks": []
+										}
+									],
+									"listItem": "bullet",
+									"level": 1
+								},
+								{
+									"_type": "block",
+									"_key": "k6p",
+									"style": "normal",
+									"markDefs": [],
+									"children": [
+										{
+											"_type": "span",
+											"_key": "k6o",
+											"text": "商品や技術開発の情報を信頼感あるビジュアルで紹介し、専門性・革新性をアピールする",
+											"marks": []
+										}
+									],
+									"listItem": "bullet",
+									"level": 1
+								},
+								{
+									"_type": "block",
+									"_key": "k6r",
+									"style": "normal",
+									"markDefs": [],
+									"children": [
+										{
+											"_type": "span",
+											"_key": "k6q",
+											"text": "ESG・SDGs対応を軸にサステナビリティ情報や社会貢献を発信し、共感を醸成する",
+											"marks": []
+										}
+									],
+									"listItem": "bullet",
+									"level": 1
+								},
+								{
+									"_type": "block",
+									"_key": "k6t",
+									"style": "normal",
+									"markDefs": [],
+									"children": [
+										{
+											"_type": "span",
+											"_key": "k6s",
+											"text": "採用・IRなど企業活動の多面的な情報を整理し、適切な相手へ届ける",
+											"marks": []
+										}
+									],
+									"listItem": "bullet",
+									"level": 1
+								},
+								{
+									"_type": "block",
+									"_key": "k6v",
+									"style": "normal",
+									"markDefs": [],
+									"children": [
+										{
+											"_type": "span",
+											"_key": "k6u",
+											"text": "コンバージョン（サイトの最終目的）は、段階的に5つ設計しています。",
+											"marks": []
+										}
+									]
+								},
+								{
+									"_type": "block",
+									"_key": "k6x",
+									"style": "normal",
+									"markDefs": [],
+									"children": [
+										{
+											"_type": "span",
+											"_key": "k6w",
+											"text": "商品購入・EC誘導：公式オンラインショップでの購入、新商品・限定品の購入促進キャンペーン",
+											"marks": []
+										}
+									],
+									"listItem": "bullet",
+									"level": 1
+								},
+								{
+									"_type": "block",
+									"_key": "k6z",
+									"style": "normal",
+									"markDefs": [],
+									"children": [
+										{
+											"_type": "span",
+											"_key": "k6y",
+											"text": "ファンの獲得・リテンション：メルマガ登録、SNSフォロー・シェア促進、無料サンプル請求",
+											"marks": []
+										}
+									],
+									"listItem": "bullet",
+									"level": 1
+								},
+								{
+									"_type": "block",
+									"_key": "k71",
+									"style": "normal",
+									"markDefs": [],
+									"children": [
+										{
+											"_type": "span",
+											"_key": "k70",
+											"text": "法人からの問い合わせ獲得：取引・販売代理店・OEM・コラボレーションの問い合わせ",
+											"marks": []
+										}
+									],
+									"listItem": "bullet",
+									"level": 1
+								},
+								{
+									"_type": "block",
+									"_key": "k73",
+									"style": "normal",
+									"markDefs": [],
+									"children": [
+										{
+											"_type": "span",
+											"_key": "k72",
+											"text": "採用応募の促進：採用情報ページからのエントリー・問い合わせ",
+											"marks": []
+										}
+									],
+									"listItem": "bullet",
+									"level": 1
+								},
+								{
+									"_type": "block",
+									"_key": "k75",
+									"style": "normal",
+									"markDefs": [],
+									"children": [
+										{
+											"_type": "span",
+											"_key": "k74",
+											"text": "社会的価値への参加：環境保護や地域貢献活動への参加申込み",
+											"marks": []
+										}
+									],
+									"listItem": "bullet",
+									"level": 1
+								},
+								{
+									"_type": "block",
+									"_key": "k77",
+									"style": "normal",
+									"markDefs": [],
+									"children": [
+										{
+											"_type": "span",
+											"_key": "k76",
+											"text": "全体構成は「お知らせ → 商品紹介 → キャンペーン → コラム → レシピ → 企業情報 → フッター」と整理し、視線の流れに沿って各CVへ誘導しています。",
+											"marks": []
+										}
+									]
+								}
+							]
+						},
+						{
+							"_version": 1,
+							"_key": "spark-links-k78",
+							"_type": "work_heading",
+							"title_en": "Design",
+							"title": "デザインについて"
+						},
+						{
+							"_type": "work_text",
+							"_version": 1,
+							"_key": "spark-links-k7b",
+							"body": [
+								{
+									"_type": "block",
+									"_key": "k7a",
+									"style": "normal",
+									"markDefs": [],
+									"children": [
+										{
+											"_type": "span",
+											"_key": "k79",
+											"text": "ファーストビューは「自然のチカラで、気持ちにひと息。」をはじめとする4つのキャッチコピーを縦に連ね、静かで心地よいリズムと清涼感を演出。ホワイトと淡いミントブルーを基調に、アクセントとしてビタミンカラーを使用し、余白を意識的に取り入れてやさしさと信頼感のあるトーンに仕上げました。",
+											"marks": []
+										}
+									]
+								},
+								{
+									"_type": "block",
+									"_key": "k7d",
+									"style": "normal",
+									"markDefs": [],
+									"children": [
+										{
+											"_type": "span",
+											"_key": "k7c",
+											"text": "PC・SPそれぞれのワイヤーフレームをFigmaで作成し、情報の優先順位と視線の流れを整理。SP表示ではタップ操作性や情報の優先順位を見直し、快適なレスポンシブ設計としています。",
+											"marks": []
+										}
+									]
+								}
+							]
+						},
+						{
+							"_version": 1,
+							"_key": "spark-links-k7e",
+							"_type": "work_heading",
+							"title_en": "Coding",
+							"title": "コーディングについて"
+						},
+						{
+							"_type": "work_text",
+							"_version": 1,
+							"_key": "spark-links-k7h",
+							"body": [
+								{
+									"_type": "block",
+									"_key": "k7g",
+									"style": "normal",
+									"markDefs": [],
+									"children": [
+										{
+											"_type": "span",
+											"_key": "k7f",
+											"text": "HTML/CSSをベースに、レスポンシブ対応とユーザビリティを重視して実装。グリッドレイアウトやカードUI、ボタンサイズ、テキストの可読性を細かく調整し、モバイルファーストを意識した構成としています。CSS設計にはBEMをベースに命名規則を統一して保守性と拡張性を確保し、初期化には日本語環境に最適化された「kiso.css」を採用しました。",
+											"marks": []
+										}
+									]
+								},
+								{
+									"_type": "block",
+									"_key": "k7j",
+									"style": "normal",
+									"markDefs": [],
+									"children": [
+										{
+											"_type": "span",
+											"_key": "k7i",
+											"text": "ドロワーメニュー・スムーススクロール・タブ切り替えなどの基本機能は自作し、製品スライダーやキャンペーンバナーなどの動的要素はSwiperで実装。セマンティックなマークアップとアクセシビリティへの配慮により、SEOの基本にも準拠した構築を意識しました。",
+											"marks": []
+										}
+									]
+								}
+							]
+						}
+					]
+				},
+				"taxonomies": {
+					"category": [
+						"coding",
+						"design"
+					]
+				}
+			},
+			{
+				"id": "work-sasazuka",
+				"slug": "sasazuka",
+				"status": "published",
+				"data": {
+					"title": "笹塚スマイルクリニック",
+					"subtitle": "架空の歯科医院サイト",
+					"excerpt": "架空の歯科医院のコーポレートサイト。安心感と、ユーザーが迷わず予約できる導線設計を重視して制作しました。",
+					"featured_image": {
+						"$media": {
+							"url": "https://kanzaki-web.com/wp-content/uploads/2026/07/work-sasazuka.webp",
+							"alt": "笹塚スマイルクリニック Webサイトのスクリーンショット",
+							"filename": "work-sasazuka.webp"
+						}
+					},
+					"sort_order": 10,
+					"is_sub": true,
+					"badge": "",
+					"eyebrow": "Works — Corporate Site",
+					"role": "デザイン・コーディング",
+					"tools": "HTML / SCSS / JavaScript",
+					"site_url": "https://kanzaki-web.com/demo/site01/index.html",
+					"figma_url": "https://www.figma.com/design/tN4VaudCyjFHblHwcT2fyy/0513%E6%AD%AF%E7%A7%91%E5%8C%BB%E9%99%A2%E3%83%AF%E3%82%A4%E3%83%A4%E3%83%BC%E3%83%95%E3%83%AC%E3%83%BC%E3%83%A0?node-id=27-498",
+					"device_frame": false,
+					"no_device_frame": false,
+					"body": [
+						{
+							"_version": 1,
+							"_key": "sasazuka-k7k",
+							"_type": "work_heading",
+							"title_en": "Purpose",
+							"title": "制作の目的"
+						},
+						{
+							"_type": "work_text",
+							"_version": 1,
+							"_key": "sasazuka-k7n",
+							"body": [
+								{
+									"_type": "block",
+									"_key": "k7m",
+									"style": "normal",
+									"markDefs": [],
+									"children": [
+										{
+											"_type": "span",
+											"_key": "k7l",
+											"text": "「忙しくてなかなか歯医者に通えない」という声に応えるため、駅直結・夜21時まで診療・土曜診療という強みを、誰にでも伝わりやすく、安心感を持ってもらえるように設計しました。",
+											"marks": []
+										}
+									]
+								},
+								{
+									"_type": "block",
+									"_key": "k7p",
+									"style": "normal",
+									"markDefs": [],
+									"children": [
+										{
+											"_type": "span",
+											"_key": "k7o",
+											"text": "主なターゲットは、平日の日中に通院が難しいビジネスパーソンや共働き世帯、近隣のシニア層。こうした層が「ここなら通えそう」と自然に感じてもらえることを目標にしています。",
+											"marks": []
+										}
+									]
+								}
+							]
+						},
+						{
+							"_version": 1,
+							"_key": "sasazuka-k7q",
+							"_type": "work_heading",
+							"title_en": "Design",
+							"title": "デザインについて"
+						},
+						{
+							"_type": "work_text",
+							"_version": 1,
+							"_key": "sasazuka-k7t",
+							"body": [
+								{
+									"_type": "block",
+									"_key": "k7s",
+									"style": "normal",
+									"markDefs": [],
+									"children": [
+										{
+											"_type": "span",
+											"_key": "k7r",
+											"text": "ファーストビューで「笹塚駅すぐ」「21時まで診療」「土曜も診療」といった利便性を、キャッチコピーとアイコンで直感的に伝達。白をベースに水色をアクセントとして、清潔感と安心感のある印象に仕上げました。",
+											"marks": []
+										}
+									]
+								},
+								{
+									"_type": "block",
+									"_key": "k7v",
+									"style": "normal",
+									"markDefs": [],
+									"children": [
+										{
+											"_type": "span",
+											"_key": "k7u",
+											"text": "情報の流れを「診療時間 → 特徴 → 医院紹介 → 診療メニュー → お知らせ → 予約導線」と整理し、初めてのユーザーでも迷わず目的の情報にたどり着ける構成に。ボタンサイズや可読性に配慮したスマホファースト設計としています。",
+											"marks": []
+										}
+									]
+								}
+							]
+						},
+						{
+							"_version": 1,
+							"_key": "sasazuka-k7w",
+							"_type": "work_heading",
+							"title_en": "Coding",
+							"title": "コーディングについて"
+						},
+						{
+							"_type": "work_text",
+							"_version": 1,
+							"_key": "sasazuka-k7z",
+							"body": [
+								{
+									"_type": "block",
+									"_key": "k7y",
+									"style": "normal",
+									"markDefs": [],
+									"children": [
+										{
+											"_type": "span",
+											"_key": "k7x",
+											"text": "スクロールしても常に表示される固定ヘッダーでナビゲーションの利便性を高めつつ、ページ内各所に「予約ボタン」を複数配置し、いつでもアクションにつなげられる導線に。各セクションはセマンティックなタグでマークアップしています。",
+											"marks": []
+										}
+									]
+								},
+								{
+									"_type": "block",
+									"_key": "k81",
+									"style": "normal",
+									"markDefs": [],
+									"children": [
+										{
+											"_type": "span",
+											"_key": "k80",
+											"text": "スマートフォンではタップしやすいよう調整し、文字サイズや余白も最適化。レスポンシブ対応で、PC・タブレット・スマホすべてで快適に閲覧できる設計としました。",
+											"marks": []
+										}
+									]
+								}
+							]
+						}
+					]
+				},
+				"taxonomies": {
+					"category": [
+						"coding",
+						"design"
+					]
+				}
+			},
+			{
+				"id": "work-coding-practice",
+				"slug": "coding-practice",
+				"status": "published",
+				"data": {
+					"title": "カンプからサイト制作",
+					"subtitle": "コーディング練習 5作品",
+					"excerpt": "オンラインスクールの課題や自主制作として取り組んだ、デザインカンプ（完成デザインデータ）からのコーディング練習5作品のまとめです。いずれもSass（SCSS）＋BEM設計と、素のJavaScriptでのUI実装を軸にしています。",
+					"featured_image": {
+						"$media": {
+							"url": "https://kanzaki-web.com/wp-content/uploads/2026/10/work-onomichi-7.webp",
+							"alt": "コーディング練習作品（ピクセルパーフェクト再現サイト）のスクリーンショット",
+							"filename": "work-onomichi-7.webp"
+						}
+					},
+					"sort_order": 11,
+					"is_sub": true,
+					"badge": "",
+					"eyebrow": "Works — Coding",
+					"role": "コーディング",
+					"tools": "Figma / HTML / SCSS / JavaScript / Swiper / Bootstrap",
+					"site_url": "",
+					"figma_url": "",
+					"device_frame": true,
+					"no_device_frame": false,
+					"body": [
+						{
+							"_version": 1,
+							"_key": "coding-practice-k82",
+							"_type": "work_heading",
+							"title_en": "Purpose",
+							"title": "制作の目的"
+						},
+						{
+							"_type": "work_text",
+							"_version": 1,
+							"_key": "coding-practice-k85",
+							"body": [
+								{
+									"_type": "block",
+									"_key": "k84",
+									"style": "normal",
+									"markDefs": [],
+									"children": [
+										{
+											"_type": "span",
+											"_key": "k83",
+											"text": "デザインカンプからのコーディング練習に、スクール課題・ライブコーディング・自主制作と段階を踏んで繰り返し取り組みました。ピクセルパーフェクトな再現性、デザイン意図の正確な理解、UI/UXの基本的な考え方を習得し、最終的には補助を受けずに一通りのサイトを組み切れる状態になることを目的としています。",
+											"marks": []
+										}
+									]
+								}
+							]
+						},
+						{
+							"_version": 1,
+							"_key": "coding-practice-k86",
+							"_type": "work_heading",
+							"title_en": "Coding",
+							"title": "コーディングについて"
+						},
+						{
+							"_type": "work_text",
+							"_version": 1,
+							"_key": "coding-practice-k89",
+							"body": [
+								{
+									"_type": "block",
+									"_key": "k88",
+									"style": "normal",
+									"markDefs": [],
+									"children": [
+										{
+											"_type": "span",
+											"_key": "k87",
+											"text": "いずれの作品も、Sass（SCSS記法）のファイル分割とBEMに基づく命名規則で、保守性・拡張性の高いスタイル設計を徹底しました。JavaScriptはjQueryに頼らず素のJSで実装しています。共通して取り組んだ技術要素は次のとおりです。",
+											"marks": []
+										}
+									]
+								},
+								{
+									"_type": "block",
+									"_key": "k8b",
+									"style": "normal",
+									"markDefs": [],
+									"children": [
+										{
+											"_type": "span",
+											"_key": "k8a",
+											"text": "大規模開発を想定し、SCSSをコンポーネント・役割ごとにファイル分割。BEMで命名規則を統一",
+											"marks": []
+										}
+									],
+									"listItem": "bullet",
+									"level": 1
+								},
+								{
+									"_type": "block",
+									"_key": "k8d",
+									"style": "normal",
+									"markDefs": [],
+									"children": [
+										{
+											"_type": "span",
+											"_key": "k8c",
+											"text": "ドロワーメニュー・アコーディオン・モーダル・スムーススクロール・スクロールアニメーションを素のJavaScriptで実装",
+											"marks": []
+										}
+									],
+									"listItem": "bullet",
+									"level": 1
+								},
+								{
+									"_type": "block",
+									"_key": "k8f",
+									"style": "normal",
+									"markDefs": [],
+									"children": [
+										{
+											"_type": "span",
+											"_key": "k8e",
+											"text": "スライダーはSwiperを採用し、無限ループ（無限スクロール）の設定にも挑戦",
+											"marks": []
+										}
+									],
+									"listItem": "bullet",
+									"level": 1
+								},
+								{
+									"_type": "block",
+									"_key": "k8h",
+									"style": "normal",
+									"markDefs": [],
+									"children": [
+										{
+											"_type": "span",
+											"_key": "k8g",
+											"text": "フォームの入力値チェック（バリデーション）を実装",
+											"marks": []
+										}
+									],
+									"listItem": "bullet",
+									"level": 1
+								},
+								{
+									"_type": "block",
+									"_key": "k8j",
+									"style": "normal",
+									"markDefs": [],
+									"children": [
+										{
+											"_type": "span",
+											"_key": "k8i",
+											"text": "Figmaからサイズ・余白・カラーコードを正確に抽出し、レスポンシブ対応まで含めて再現",
+											"marks": []
+										}
+									],
+									"listItem": "bullet",
+									"level": 1
+								}
+							]
+						},
+						{
+							"_version": 1,
+							"_key": "coding-practice-k8k",
+							"_type": "work_heading",
+							"title_en": "Gallery",
+							"title": "制作した5サイト"
+						},
+						{
+							"_version": 1,
+							"_key": "coding-practice-k8l",
+							"_type": "work_gallery_item",
+							"image": {
+								"$media": {
+									"url": "https://kanzaki-web.com/wp-content/themes/kanzaki/assets/images/work-onomichi.webp",
+									"alt": "ピクセルパーフェクト再現サイトのスクリーンショット",
+									"filename": "work-onomichi.webp"
+								}
+							},
+							"title": "ピクセルパーフェクト再現",
+							"text": "プロのデザイナーが作成したFigmaカンプを、ピクセルパーフェクトを目標に再現。Swiperの無限ループやフォームバリデーションに初めて挑戦した作品です。",
+							"link_label": "サイトを見る",
+							"link_url": "https://kanzaki-web.com/demo/onomichi/index.html"
+						},
+						{
+							"_version": 1,
+							"_key": "coding-practice-k8m",
+							"_type": "work_gallery_item",
+							"image": {
+								"$media": {
+									"url": "https://kanzaki-web.com/wp-content/themes/kanzaki/assets/images/work-oha.webp",
+									"alt": "スクール課題サイトのスクリーンショット",
+									"filename": "work-oha.webp"
+								}
+							},
+							"title": "スクール課題",
+							"text": "オンラインスクールの課題として制作。ドロワーメニュー・アコーディオン・モーダルなど定番のUIを素のJavaScriptで実装しました。",
+							"link_label": "サイトを見る",
+							"link_url": "https://kanzaki-web.com/demo/oha/index.html"
+						},
+						{
+							"_version": 1,
+							"_key": "coding-practice-k8n",
+							"_type": "work_gallery_item",
+							"image": {
+								"$media": {
+									"url": "https://kanzaki-web.com/wp-content/themes/kanzaki/assets/images/work-sobolon.webp",
+									"alt": "ライブコーディング課題サイトのスクリーンショット",
+									"filename": "work-sobolon.webp"
+								}
+							},
+							"title": "ライブコーディング",
+							"text": "ライブコーディング形式で実務の制作プロセスを学習。コンポーネント単位のSassモジュール設計と、タブ切り替えなどのUI実装に取り組みました。",
+							"link_label": "サイトを見る",
+							"link_url": "https://kanzaki-web.com/demo/sobolon/index.html"
+						},
+						{
+							"_version": 1,
+							"_key": "coding-practice-k8o",
+							"_type": "work_gallery_item",
+							"image": {
+								"$media": {
+									"url": "https://kanzaki-web.com/wp-content/themes/kanzaki/assets/images/work-etiga.webp",
+									"alt": "自主制作課題サイトのスクリーンショット",
+									"filename": "work-etiga.webp"
+								}
+							},
+							"title": "自主制作課題",
+							"text": "ライブコーディングなどの補助を受けず、自力でコーディング。カンプの再現精度に加え、JavaScriptアニメーションやレスポンシブ対応まで実務を想定して仕上げました。",
+							"link_label": "サイトを見る",
+							"link_url": "https://kanzaki-web.com/demo/e-tiga/index.html"
+						},
+						{
+							"_version": 1,
+							"_key": "coding-practice-k8p",
+							"_type": "work_gallery_item",
+							"image": {
+								"$media": {
+									"url": "https://kanzaki-web.com/wp-content/themes/kanzaki/assets/images/work-bootstrap.webp",
+									"alt": "Bootstrapを使用したサイトのスクリーンショット",
+									"filename": "work-bootstrap.webp"
+								}
+							},
+							"title": "Bootstrapでのサイト制作",
+							"text": "この1本だけテーマが異なり、カスタムCSS・JavaScriptを書かず、Bootstrapの標準機能（グリッドシステム・ユーティリティクラス）だけでどこまで組めるかを試した練習です。",
+							"link_label": "サイトを見る",
+							"link_url": "https://kanzaki-web.com/demo/bstrap/index.html"
+						}
+					]
+				},
+				"taxonomies": {
+					"category": [
+						"coding"
+					]
+				}
+			},
+			{
+				"id": "work-logo-kenchiku",
+				"slug": "logo-kenchiku",
+				"status": "published",
+				"data": {
+					"title": "架空の建設会社 ロゴ制作",
+					"subtitle": "",
+					"excerpt": "株式会社神崎建設のCIデザインを、コンセプトの異なる3案で提案。ブランドの方向性を提示しました。",
+					"featured_image": {
+						"$media": {
+							"url": "https://kanzaki-web.com/wp-content/uploads/2026/10/work-logo-card.webp",
+							"alt": "架空の建設会社のロゴ提案書と展開例（Tシャツ・ヘルメット）",
+							"filename": "work-logo-card.webp"
+						}
+					},
+					"sort_order": 12,
+					"is_sub": true,
+					"badge": "",
+					"eyebrow": "Works — Logo",
+					"role": "デザイン",
+					"tools": "Illustrator",
+					"site_url": "",
+					"figma_url": "",
+					"device_frame": false,
+					"no_device_frame": false,
+					"body": [
+						{
+							"_version": 1,
+							"_key": "logo-kenchiku-k8q",
+							"_type": "work_heading",
+							"title_en": "Purpose",
+							"title": "制作の目的"
+						},
+						{
+							"_type": "work_text",
+							"_version": 1,
+							"_key": "logo-kenchiku-k8t",
+							"body": [
+								{
+									"_type": "block",
+									"_key": "k8s",
+									"style": "normal",
+									"markDefs": [],
+									"children": [
+										{
+											"_type": "span",
+											"_key": "k8r",
+											"text": "企業の信頼性や堅牢さ、現代性と拡張性を伝えることを目的に、株式会社神崎建設のCIデザインを3案提案しました。伝統的な「角文字」、繋がりを象徴する「＃」、構造美をモチーフにした「折り紙」という、方向性の異なる3つのコンセプトで展開しています。",
+											"marks": []
+										}
+									]
+								},
+								{
+									"_type": "block",
+									"_key": "k8v",
+									"style": "normal",
+									"markDefs": [],
+									"children": [
+										{
+											"_type": "span",
+											"_key": "k8u",
+											"text": "コーポレートカラーは1〜2色に絞り、モノクロやグレースケールでも視認性が保たれるよう設計。名刺・ヘルメット・Tシャツなど実際の使用場面も想定し、CMYKモードで制作しました。線幅や縮小時の視認性、ロゴマークとロゴタイプのバランス・展開性に配慮し、企業ブランディング・デザイン思考・実用性の3点を軸に構成しています。",
+											"marks": []
+										}
+									]
+								}
+							]
+						},
+						{
+							"_version": 1,
+							"_key": "logo-kenchiku-k8w",
+							"_type": "work_heading",
+							"title_en": "Variations",
+							"title": "3つの提案"
+						},
+						{
+							"_type": "work_variation",
+							"_version": 1,
+							"_key": "logo-kenchiku-k8x",
+							"label": "A案 — 角文字",
+							"layout": "pair",
+							"images": [
+								{
+									"image": {
+										"$media": {
+											"url": "https://kanzaki-web.com/wp-content/themes/kanzaki/assets/images/work-logo-a-1.webp",
+											"alt": "A案 角文字のロゴマーク",
+											"filename": "work-logo-a-1.webp"
+										}
+									},
+									"caption": "",
+									"display_width": 800
+								},
+								{
+									"image": {
+										"$media": {
+											"url": "https://kanzaki-web.com/wp-content/themes/kanzaki/assets/images/work-logo-a-2.webp",
+											"alt": "A案 角文字のロゴマーク（バリエーション）",
+											"filename": "work-logo-a-2.webp"
+										}
+									},
+									"caption": "",
+									"display_width": 800
+								}
+							],
+							"text": [
+								{
+									"_type": "block",
+									"_key": "k8z",
+									"style": "normal",
+									"markDefs": [],
+									"children": [
+										{
+											"_type": "span",
+											"_key": "k8y",
+											"text": "伝統と構造の力強さを、シンプルな造形で表現。家紋にも用いられる「角文字」をモチーフに、建設業に求められる堅牢さと信頼感を表しました。四角い文字組みは建物の構造を連想させ、赤色はハンコの朱色から着想を得た日本的なアクセント。線と塗りの2バリエーションを用意し、用途に応じて最適な視認性と印象が得られるよう設計しています。",
+											"marks": []
+										}
+									]
+								}
+							]
+						},
+						{
+							"_type": "work_variation",
+							"_version": 1,
+							"_key": "logo-kenchiku-k90",
+							"label": "B案 — ＃（つながり）",
+							"layout": "pair",
+							"images": [
+								{
+									"image": {
+										"$media": {
+											"url": "https://kanzaki-web.com/wp-content/themes/kanzaki/assets/images/work-logo-b-1.webp",
+											"alt": "B案 ＃をモチーフにしたロゴマーク",
+											"filename": "work-logo-b-1.webp"
+										}
+									},
+									"caption": "",
+									"display_width": 800
+								},
+								{
+									"image": {
+										"$media": {
+											"url": "https://kanzaki-web.com/wp-content/themes/kanzaki/assets/images/work-logo-b-2.webp",
+											"alt": "B案 ＃をモチーフにしたロゴマーク（バリエーション）",
+											"filename": "work-logo-b-2.webp"
+										}
+									},
+									"caption": "",
+									"display_width": 800
+								}
+							],
+							"text": [
+								{
+									"_type": "block",
+									"_key": "k92",
+									"style": "normal",
+									"markDefs": [],
+									"children": [
+										{
+											"_type": "span",
+											"_key": "k91",
+											"text": "“繋がり”をテーマに、現代性と普遍性を両立したデザイン。プラス記号を組み合わせた「＃」の形に、人・技術・地域が交差する企業の在り方を込めました。ネイビーとゴールドのカラーリングで誠実さと挑戦心を象徴し、無駄を削ぎ落としたミニマルな造形により、SNSから印刷物まで幅広い展開に対応できる柔軟性を備えています。",
+											"marks": []
+										}
+									]
+								}
+							]
+						},
+						{
+							"_type": "work_variation",
+							"_version": 1,
+							"_key": "logo-kenchiku-k93",
+							"label": "C案 — 折り紙",
+							"layout": "pair",
+							"images": [
+								{
+									"image": {
+										"$media": {
+											"url": "https://kanzaki-web.com/wp-content/themes/kanzaki/assets/images/work-logo-c-1.webp",
+											"alt": "C案 折り紙をモチーフにしたロゴマーク",
+											"filename": "work-logo-c-1.webp"
+										}
+									},
+									"caption": "",
+									"display_width": 800
+								},
+								{
+									"image": {
+										"$media": {
+											"url": "https://kanzaki-web.com/wp-content/themes/kanzaki/assets/images/work-logo-c-2.webp",
+											"alt": "C案 折り紙をモチーフにしたロゴマーク（バリエーション）",
+											"filename": "work-logo-c-2.webp"
+										}
+									},
+									"caption": "",
+									"display_width": 800
+								}
+							],
+							"text": [
+								{
+									"_type": "block",
+									"_key": "k95",
+									"style": "normal",
+									"markDefs": [],
+									"children": [
+										{
+											"_type": "span",
+											"_key": "k94",
+											"text": "構造美と創造性を融合した、幾何学的なCI表現。日本文化の折り紙と建物の骨組みに共通する“折る・組む”を掛け合わせ、六角形の幾何学構造でビジュアル化しました。青と赤の配色で信頼と挑戦の精神を重ね、複雑さと整然さを両立させた造形により、企業の革新性と技術力を印象づけるデザインとしています。",
+											"marks": []
+										}
+									]
+								}
+							]
+						}
+					]
+				},
+				"taxonomies": {
+					"category": [
+						"design"
+					]
+				}
+			}
+		]
+	}
+}

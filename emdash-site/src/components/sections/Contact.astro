@@ -1,0 +1,41 @@
+---
+/**
+ * お問い合わせ（WP版 patterns/contact.php）
+ * フォームは WP版（Contact Form 7）に一本化し、ここからはそちらへ案内する。
+ * メールアドレスのコピーは共有の main.js（.js-copy-mail）が担当。
+ */
+import { PRODUCTION_ORIGIN } from "../../lib/site";
+
+const MAIL = "kanmasa30@icloud.com";
+---
+
+<section class="p-top-section p-top-contact js-reveal" id="contact">
+	<div class="l-container">
+		<div class="c-section-title">
+			<p class="c-section-title__en">Contact</p>
+			<h2 class="c-section-title__jp">お問い合わせ</h2>
+		</div>
+		<div class="p-top-section__body">
+			<p class="p-top-contact__text">
+				採用やお仕事のご相談など、お気軽にご連絡ください。フォームはWordPress版のサイトにあります。メールでも承ります。
+			</p>
+			<p class="p-top-contact__text">出社・リモートのどちらでも勤務できます。職務経歴書は、ご連絡いただければお送りします。</p>
+			<div class="p-top-contact__actions">
+				<a class="c-button c-button--primary" href={`${PRODUCTION_ORIGIN}/#contact`}
+					><svg class="c-icon" aria-hidden="true"><use href="/images/icons.svg#arrow-up-right-from-square"></use></svg
+					>フォームで送る</a
+				>
+				<a class="c-button c-button--secondary" href={`mailto:${MAIL}`}
+					><svg class="c-icon" aria-hidden="true"><use href="/images/icons.svg#envelope-o"></use></svg>メールを送る</a
+				>
+			</div>
+			<p class="p-top-contact__mail">
+				<a href={`mailto:${MAIL}`}>{MAIL}</a>
+				<button class="p-top-contact__copy js-copy-mail" type="button" data-mail={MAIL} aria-label="メールアドレスをコピーする">
+					<svg class="c-icon" aria-hidden="true"><use href="/images/icons.svg#copy"></use></svg>
+				</button>
+			</p>
+			<p class="p-top-contact__copy-status js-copy-status" role="status" aria-live="polite"></p>
+		</div>
+	</div>
+</section>

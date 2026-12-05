@@ -1,0 +1,91 @@
+---
+/** できること・仕事の進め方（WP版 patterns/service-section.php） */
+const services = [
+	{
+		name: "LP・Webサイト制作",
+		text: "構成・ワイヤーフレームからデザイン・コーディング・公開まで一貫して担当します。1ページのランディングページから、中小規模のコーポレートサイトまで制作しています。",
+	},
+	{
+		name: "WordPressサイト構築",
+		text: "オリジナルテーマで構築します。WordPress版の本サイトもブロックテーマを自作しており、更新する人がブロックエディタで迷わず編集できる形を心がけています。",
+	},
+	{
+		name: "デザイン・素材制作",
+		text: "Figmaでデザインを制作します。実装への受け渡しを前提にデータを組むため、ほかのコーダーへもスムーズに引き継げます。バナー・ロゴの制作も担当しています。",
+	},
+	{
+		name: "公開後の計測・改善",
+		text: "GA4・Google Search Console の導入と、アクセス状況の分析に対応します。表示速度やアクセシビリティも、実測しながら改善します。",
+	},
+];
+
+const steps = [
+	{ name: "要件を言葉にする", text: "目的とターゲットを整理し、判断の基準を文章で共有してから設計に入ります。" },
+	{
+		name: "ルールを先に決める",
+		text: "余白・文字サイズ・色をデザイントークンとして定義し、デザインと実装で同じ物差しを使います。",
+	},
+	{
+		name: "受け渡せるデザイン",
+		text: "Figmaはコンポーネントと命名を整え、ほかのコーダーが開いても迷わないデータにします。",
+	},
+	{
+		name: "Gitで管理して実装",
+		text: "コーディング規約を文書にし、変更はGitで履歴に残します。表示速度とアクセシビリティは実測で確かめます。",
+	},
+	{ name: "計測して改善", text: "公開後はGA4・Search Consoleで数字を見て、次の改善につなげます。" },
+];
+---
+
+<section class="p-top-section js-reveal" id="service">
+	<div class="l-container">
+		<div class="c-section-title">
+			<p class="c-section-title__en">Service</p>
+			<h2 class="c-section-title__jp">できること</h2>
+		</div>
+		<p class="p-top-service__lead">
+			Figmaでのデザインから、コーディング・WordPress構築・公開後の計測まで、Webサイト制作の工程を一人で通して担当できます。
+		</p>
+		<div class="p-top-section__body">
+			<ul class="p-top-service__list">
+				{
+					services.map((s) => (
+						<li class="p-top-service__item">
+							<h3 class="p-top-service__name">{s.name}</h3>
+							<p class="p-top-service__text">{s.text}</p>
+						</li>
+					))
+				}
+			</ul>
+			<h3 class="p-top-service__sub-title" id="flow">
+				<span class="p-top-service__sub-en" aria-hidden="true">Process</span><span class="p-top-service__sub-jp"
+					>仕事の進め方</span
+				>
+			</h3>
+			<p class="p-top-service__sub-lead">
+				デザインと実装の両方がわかる立場から、チームの中で意図が抜け落ちないように動きます。
+			</p>
+			<ol class="p-top-service__flow">
+				{
+					steps.map((step, i) => (
+						<li class="p-top-service__step">
+							<span class="p-top-service__step-num" aria-hidden="true">
+								{String(i + 1).padStart(2, "0")}
+							</span>
+							<h4 class="p-top-service__step-name">{step.name}</h4>
+							<p class="p-top-service__step-text">{step.text}</p>
+						</li>
+					))
+				}
+			</ol>
+			<div class="p-top-service__cta">
+				<p class="p-top-service__cta-text">
+					作品の詳しい制作過程や、得意なことについてもお話しできます。お気軽にご連絡ください。
+				</p>
+				<a class="c-button c-button--primary" href="#contact"
+					><svg class="c-icon" aria-hidden="true"><use href="/images/icons.svg#envelope-o"></use></svg>お問い合わせ</a
+				>
+			</div>
+		</div>
+	</div>
+</section>
